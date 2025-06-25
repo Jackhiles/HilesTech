@@ -9,16 +9,21 @@
 </head>
 <body>
   <!-- Navigation Bar -->
-  <nav class="navbar">
-    <div class="container">
-      <a href="index.html" class="logo">Hiles<span>Tech</span></a>
-      <ul class="nav-links">
-        <li><a href="#tools">Tools</a></li>
-        <li><a href="#printing">3D Printing</a></li>
-        <li><a href="https://store.hilestech.com" target="_blank">Store</a></li>
-      </ul>
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="logo">Hiles<span>Tech</span></a>
+    <div class="hamburger" id="navToggle" aria-label="Toggle navigation" tabindex="0">
+      <span></span>
+      <span></span>
+      <span></span>
     </div>
-  </nav>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#printing">3D Printing</a></li>
+      <li><a href="https://store.hilestech.com" target="_blank">Store</a></li>
+    </ul>
+  </div>
+</nav>
 
   <!-- Hero Section -->
   <section class="hero">
@@ -101,5 +106,21 @@
       &copy; 2025 Hiles Tech. All rights reserved.
     </div>
   </footer>
+  <!-- ...existing code... -->
+<script>
+  // Hamburger menu toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+  navToggle.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      navLinks.classList.toggle('active');
+    }
+  });
+</script>
+</body>
+</html>
 </body>
 </html>

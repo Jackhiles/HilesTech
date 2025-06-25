@@ -243,3 +243,94 @@ a:hover {
     max-width: 100%;
   }
 }
+
+/* Hamburger menu styles */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+  align-items: center;
+  margin-left: 1rem;
+}
+
+.hamburger span {
+  height: 4px;
+  width: 28px;
+  background: #fff;
+  margin: 4px 0;
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+/* Responsive Design Enhancements */
+@media (max-width: 900px) {
+  .about-content, .footer-content, .printer-tiles, .tool-list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .printer-tile, .tool-card {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar .container {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-links {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background: #222;
+    flex-direction: column;
+    width: 180px;
+    padding: 1rem 0;
+    gap: 1rem;
+    display: none;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 100;
+  }
+  .nav-links.active {
+    display: flex;
+  }
+  .hamburger {
+    display: flex;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: 98%;
+    padding: 0 1vw;
+  }
+  .hero {
+    padding: 3rem 0 2rem 0;
+  }
+  .hero h1 {
+    font-size: 2rem;
+  }
+  .about, .tools, .printing {
+    padding: 2rem 0;
+  }
+  .footer-content {
+    gap: 1rem;
+  }
+  .footer-logo {
+    width: 60px;
+  }
+  .about-content > div, .about iframe {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .printer-tile {
+    padding: 1rem;
+  }
+  .printer-tile img {
+    max-width: 90px;
+  }
+}
