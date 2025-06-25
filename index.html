@@ -1,126 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hiles Tech</title>
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Raleway:400,700" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>HilesTech</title>
   <link rel="stylesheet" href="assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Raleway:700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <!-- Navigation Bar -->
-<nav class="navbar">
-  <div class="container">
-    <a href="index.html" class="logo">Hiles<span>Tech</span></a>
-    <div class="hamburger" id="navToggle" aria-label="Toggle navigation" tabindex="0">
-      <span></span>
-      <span></span>
-      <span></span>
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">Hiles<span>Tech</span></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="scrollto">Home</a></li>
+        <li><a href="#about" class="scrollto">About</a></li>
+        <li><a href="#tools" class="scrollto">Tools</a></li>
+        <li><a href="#printing" class="scrollto">3D Printing</a></li>
+        <li><a href="#contact" class="scrollto">Contact</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger" aria-label="Open navigation" tabindex="0">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
     </div>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#tools">Tools</a></li>
-      <li><a href="#printing">3D Printing</a></li>
-      <li><a href="https://store.hilestech.com" target="_blank">Store</a></li>
-    </ul>
-  </div>
-</nav>
+  </nav>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container hero-content">
-      <h1>Hiles Tech</h1>
-      <p>A Portfolio of IT Tools, Scripts, and 3D Printing Projects by Jack Hiles</p>
-      <a href="#about" class="btn">About</a>
+  <section class="hero" id="home">
+    <div class="container">
+      <h1>Welcome to Hiles<span>Tech</span></h1>
+      <p>Your source for tech tools, 3D printing, and more.</p>
+      <a href="#about" class="btn scrollto">Learn More</a>
     </div>
   </section>
 
-  <!-- About Section -->
-  <section id="about" class="about">
+  <section class="about" id="about">
     <div class="container about-content">
       <div>
-        <h2>About Me</h2>
-        <p>Welcome! I'm Jack Hiles, an IT enthusiast and 3D printing hobbyist. Here you'll find my tools, scripts, and 3D printing projects.</p>
+        <h2>About Us</h2>
+        <p>We provide innovative tech solutions, tools, and 3D printing services for hobbyists and professionals.</p>
       </div>
-      <iframe src="https://discord.com/widget?id=424350134906912780&theme=dark"
-        width="350" height="400" allowtransparency="true" frameborder="0"
-        sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+      <div>
+        <iframe width="350" height="200" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="About video" allowfullscreen></iframe>
+      </div>
     </div>
   </section>
 
-  <!-- Tools Section -->
-  <section id="tools" class="tools">
+  <section class="tools" id="tools">
     <div class="container">
-      <h2>Tools & Scripts</h2>
+      <h2>Our Tools</h2>
       <div class="tool-list">
-        <a href="stickyships.html" class="tool-card">Sticky Ships</a>
-        <a href="https://gamejolt.com/@TakoByte" class="tool-card" target="_blank">Gamejolt</a>
-        <a href="https://takobyte.itch.io/" class="tool-card" target="_blank">Itch.io</a>
-        <a href="https://play.google.com/store/apps/dev?id=8421166997546308039&hl=en_US&gl=US" class="tool-card" target="_blank">Google Play</a>
+        <div class="tool-card">Tool 1</div>
+        <div class="tool-card">Tool 2</div>
+        <div class="tool-card">Tool 3</div>
       </div>
     </div>
   </section>
 
-  <!-- 3D Printing Section -->
-  <section id="printing" class="printing">
+  <section class="printing" id="printing">
     <div class="container">
       <h2>3D Printing</h2>
-      <p>Showcasing my 3D printers and projects:</p>
       <div class="printer-tiles">
         <div class="printer-tile">
           <img src="assets/img/printer1.jpg" alt="Printer 1">
-          <h3>Ender 3 Pro</h3>
-          <p>Reliable workhorse for most of my prints.</p>
+          <h3>Printer 1</h3>
+          <p>High quality prints for your projects.</p>
         </div>
         <div class="printer-tile">
           <img src="assets/img/printer2.jpg" alt="Printer 2">
-          <h3>Prusa i3 MK3S+</h3>
-          <p>High-quality prints and advanced features.</p>
+          <h3>Printer 2</h3>
+          <p>Fast and reliable 3D printing.</p>
         </div>
-        <div class="printer-tile">
-          <img src="assets/img/printer3.jpg" alt="Printer 3">
-          <h3>Anycubic Photon Mono</h3>
-          <p>Resin printer for detailed miniatures.</p>
-        </div>
-        <!-- Add more printer tiles as needed -->
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="footer">
+  <footer class="footer" id="contact">
     <div class="container footer-content">
       <div>
         <img src="assets/img/logo.png" alt="HilesTech Logo" class="footer-logo">
+        <div>HilesTech &copy; 2025</div>
       </div>
       <div>
         <h4>Contact</h4>
-        <p>Email: <a href="mailto:jackehiles@gmail.com">jackehiles@gmail.com</a></p>
-        <a href="https://github.com/TakoByteDev" target="_blank">GitHub</a>
+        <p>Email: <a href="mailto:info@hilestech.com">info@hilestech.com</a></p>
       </div>
       <div>
         <h4>Links</h4>
-        <a href="#tools">Tools</a> | <a href="#printing">3D Printing</a> | <a href="https://store.hilestech.com" target="_blank">Store</a>
+        <a href="#home" class="scrollto">Home</a><br>
+        <a href="#about" class="scrollto">About</a><br>
+        <a href="#tools" class="scrollto">Tools</a><br>
+        <a href="#printing" class="scrollto">3D Printing</a>
       </div>
     </div>
     <div class="footer-bottom">
-      &copy; 2025 Hiles Tech. All rights reserved.
+      &copy; 2025 HilesTech. All rights reserved.
     </div>
   </footer>
-  <!-- ...existing code... -->
-<script>
-  // Hamburger menu toggle
-  const navToggle = document.getElementById('navToggle');
-  const navLinks = document.getElementById('navLinks');
-  navToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-  });
-  navToggle.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      navLinks.classList.toggle('active');
-    }
-  });
-</script>
-</body>
-</html>
+
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
