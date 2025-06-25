@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>HilesTech Store - 3D Printed Goods</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Raleway:700&display=swap" rel="stylesheet">
+  <style>
+    /* Optional: Store-specific tweaks */
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 2rem;
+      justify-content: center;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      padding: 1.5rem;
+      text-align: center;
+      flex: 1 1 220px;
+      max-width: 260px;
+      transition: box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .product-card img {
+      width: 100%;
+      max-width: 120px;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    .product-card h3 {
+      margin: 0.5rem 0 0.3rem 0;
+      font-size: 1.1rem;
+      color: #0078d7;
+    }
+    .product-card p {
+      flex: 1;
+    }
+    .product-card .btn {
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">Hiles<span>Tech</span> Store</div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="scrollto">Home</a></li>
+        <li><a href="#products" class="scrollto">Products</a></li>
+        <li><a href="#about" class="scrollto">About</a></li>
+        <li><a href="#contact" class="scrollto">Contact</a></li>
+        <li><a href="https://hilestech.com" target="_blank" rel="noopener">Main Site</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger" aria-label="Open navigation" tabindex="0">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="container">
+      <h1>3D Printed Goods Store</h1>
+      <p>High-quality, custom 3D printed products by HilesTech</p>
+      <a href="#products" class="btn scrollto">Shop Now</a>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="container">
+      <h2>Featured Products</h2>
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="assets/img/product1.jpg" alt="3D Printed Phone Stand">
+          <h3>Phone Stand</h3>
+          <p>Durable and stylish 3D printed phone stand. Available in multiple colors.</p>
+          <a href="#" class="btn">Buy Now</a>
+        </div>
+        <div class="product-card">
+          <img src="assets/img/product2.jpg" alt="3D Printed Key Holder">
+          <h3>Key Holder</h3>
+          <p>Organize your keys with this unique 3D printed holder.</p>
+          <a href="#" class="btn">Buy Now</a>
+        </div>
+        <div class="product-card">
+          <img src="assets/img/product3.jpg" alt="3D Printed Cable Organizer">
+          <h3>Cable Organizer</h3>
+          <p>Keep your cables tidy with our customizable cable organizer.</p>
+          <a href="#" class="btn">Buy Now</a>
+        </div>
+        <!-- Add more products as needed -->
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container about-content">
+      <div>
+        <h2>About Our Store</h2>
+        <p>All products are designed and printed in-house by HilesTech. We use high-quality materials and offer customization options for most items. Contact us for bulk orders or special requests!</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="contact">
+    <div class="container footer-content">
+      <div>
+        <h4>Contact</h4>
+        <p>Email: <a href="mailto:store@hilestech.com">store@hilestech.com</a></p>
+      </div>
+      <div>
+        <h4>Links</h4>
+        <a href="#home" class="scrollto">Home</a><br>
+        <a href="#products" class="scrollto">Products</a><br>
+        <a href="#about" class="scrollto">About</a><br>
+        <a href="https://hilestech.com" target="_blank" rel="noopener">Main Site</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 HilesTech Store. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
