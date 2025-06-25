@@ -12,9 +12,10 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: #fff;
-      /* Optional: add shadow for visibility */
+      /* Remove forced white background, keep shadow if desired */
+      /* background: #fff; */
       box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      /* If your original color was set in your CSS, let it inherit */
     }
   </style>
 </head>
@@ -85,9 +86,6 @@
 
   <footer class="footer" id="contact">
     <div class="container footer-content">
-      <div>
-        <div>HilesTech &copy; 2025</div>
-      </div>
       <div>
         <h4>Contact</h4>
         <p>Email: <a href="mailto:info@hilestech.com">info@hilestech.com</a></p>
