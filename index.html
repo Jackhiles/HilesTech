@@ -17,6 +17,43 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.04);
       /* If your original color was set in your CSS, let it inherit */
     }
+    /* Dark mode styles */
+    .dark-mode {
+      background: #181a1b;
+      color: #e0e0e0;
+    }
+    .dark-mode .navbar {
+      background: #23272a !important;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+    .dark-mode .nav-links a {
+      color: #e0e0e0;
+    }
+    .dark-mode .logo span {
+      color: #00bfff;
+    }
+    .dark-mode .about,
+    .dark-mode .tools,
+    .dark-mode .printing,
+    .dark-mode .footer {
+      background: #23272a;
+      color: #e0e0e0;
+    }
+    .dark-mode .tool-card,
+    .dark-mode .printer-tile {
+      background: #181a1b;
+      color: #e0e0e0;
+      border-color: #333;
+    }
+    .dark-mode .btn {
+      background: #00bfff;
+      color: #181a1b;
+    }
+    .dark-mode .footer-bottom {
+      background: #181a1b;
+      color: #aaa;
+    }
+    /* ...add more as needed for your design... */
   </style>
 </head>
 <body>
@@ -31,6 +68,7 @@
         <li><a href="#contact" class="scrollto">Contact</a></li>
         <li><a href="https://store.hilestech.com" target="_blank" rel="noopener">Store</a></li>
       </ul>
+      <button id="darkModeToggle" aria-label="Toggle dark mode" style="background:none;border:none;font-size:1.5rem;cursor:pointer;margin-left:1rem;">🌙</button>
       <div class="hamburger" id="hamburger" aria-label="Open navigation" tabindex="0">
         <span></span>
         <span></span>
@@ -106,5 +144,25 @@
   </footer>
 
   <script src="assets/js/main.js"></script>
+  <script>
+    // Dark mode toggle logic
+    const toggle = document.getElementById('darkModeToggle');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const savedTheme = localStorage.getItem('theme');
+    function setTheme(dark) {
+      document.documentElement.classList.toggle('dark-mode', dark);
+      toggle.textContent = dark ? '☀️' : '🌙';
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    }
+    // Initial theme
+    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+      setTheme(true);
+    } else {
+      setTheme(false);
+    }
+    toggle.addEventListener('click', () => {
+      setTheme(!document.documentElement.classList.contains('dark-mode'));
+    });
+  </script>
 </body>
 </html>
