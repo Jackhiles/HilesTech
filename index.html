@@ -53,7 +53,39 @@
       background: #181a1b;
       color: #aaa;
     }
-    /* ...add more as needed for your design... */
+    .certifications {
+      background: #f7f7f7;
+      padding: 40px 0;
+    }
+    .dark-mode .certifications {
+      background: #23272a;
+      color: #e0e0e0;
+    }
+    .cert-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .cert-list li {
+      margin-bottom: 0.5em;
+      font-size: 1.1em;
+      display: flex;
+      align-items: center;
+    }
+    .cert-badge {
+      background: #0074d9;
+      color: #fff;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 0.9em;
+      margin-right: 10px;
+      display: inline-block;
+    }
+    .dark-mode .cert-badge {
+      background: #00bfff;
+      color: #181a1b;
+    }
+    /* ...existing code... */
   </style>
 </head>
 <body>
@@ -94,6 +126,35 @@
     </div>
   </section>
 
+  <section class="certifications" id="certifications">
+    <div class="container">
+      <h2>Certifications &amp; Experience</h2>
+      <ul class="cert-list">
+        <li>
+          <span class="cert-badge">CompTIA A+</span>
+          Industry-standard certification for IT support and troubleshooting.
+        </li>
+        <li>
+          <span class="cert-badge">CompTIA ITF+</span>
+          Foundational IT knowledge and skills.
+        </li>
+      </ul>
+      <div style="margin-top:1.5em;">
+        <h3 style="margin-bottom:0.5em;">Experience</h3>
+        <ul class="cert-list">
+          <li>
+            <span class="cert-badge">IT Support</span>
+            Hands-on experience with hardware, software, and troubleshooting for individuals and small businesses.
+          </li>
+          <li>
+            <span class="cert-badge">Tech Projects</span>
+            Developed custom tools and solutions, and provided 3D printing services.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="tools" id="tools">
     <div class="container">
       <h2>Tools</h2>
@@ -101,6 +162,11 @@
         <div class="tool-card">Tool 1</div>
         <div class="tool-card">Tool 2</div>
         <div class="tool-card">Tool 3</div>
+        <div class="tool-card">
+          <strong>Windows Autounattend</strong>
+          <p>Download a sample <code>autounattend.xml</code> for Windows deployment automation.</p>
+          <a href="assets/tools/autounattend.xml" download="autounattend.xml" type="application/xml" class="btn" style="margin-top:0.5em;">Download autounattend.xml</a>
+        </div>
       </div>
     </div>
   </section>
