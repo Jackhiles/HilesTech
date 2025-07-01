@@ -12,10 +12,106 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      /* Remove forced white background, keep shadow if desired */
-      /* background: #fff; */
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-      /* If your original color was set in your CSS, let it inherit */
+      background: #181a1b !important;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      padding: 0.5rem 0;
+      transition: background 0.2s;
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    .logo {
+      font-family: 'Raleway', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #fff;
+      user-select: none;
+    }
+    .logo span {
+      color: #0074d9;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+    }
+    .nav-links a {
+      color: #222;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.3em 0.7em;
+      border-radius: 4px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover,
+    .nav-links a:focus {
+      background: #f0f4fa;
+      color: #0074d9;
+      outline: none;
+    }
+    #darkModeToggle {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      margin-left: 1rem;
+      padding: 0.2em 0.5em;
+      border-radius: 4px;
+      transition: background 0.15s;
+    }
+    #darkModeToggle:hover,
+    #darkModeToggle:focus {
+      background: #f0f4fa;
+      outline: none;
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      margin-left: 1.5rem;
+      width: 28px;
+      height: 28px;
+      justify-content: center;
+    }
+    .hamburger span {
+      display: block;
+      height: 3px;
+      width: 100%;
+      background: #222;
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+    /* Responsive navbar */
+    @media (max-width: 900px) {
+      .nav-links {
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: #fff;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 220px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        padding: 1rem 0.5rem;
+        display: none;
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .hamburger {
+        display: flex;
+      }
     }
     /* Dark mode styles */
     .dark-mode {
@@ -23,14 +119,17 @@
       color: #e0e0e0;
     }
     .dark-mode .navbar {
-      background: #23272a !important;
+      background: #181a1b !important;
       box-shadow: 0 2px 8px rgba(0,0,0,0.4);
     }
-    .dark-mode .nav-links a {
-      color: #e0e0e0;
+    .dark-mode .logo {
+      color: #fff;
     }
     .dark-mode .logo span {
       color: #00bfff;
+    }
+    .dark-mode .nav-links a {
+      color: #e0e0e0;
     }
     .dark-mode .about,
     .dark-mode .tools,
@@ -85,6 +184,64 @@
       background: #00bfff;
       color: #181a1b;
     }
+    .footer {
+      background: #23272a;
+      color: #e0e0e0;
+      padding: 2.5rem 0 0.5rem 0;
+      font-size: 1rem;
+    }
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem 1.5rem 1.5rem;
+      gap: 2.5rem;
+    }
+    .footer-content > div {
+      min-width: 220px;
+      margin-bottom: 1.5rem;
+    }
+    .footer h4 {
+      margin-bottom: 0.7em;
+      font-size: 1.15em;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+    .footer a {
+      color: #b3d8ff;
+      text-decoration: none;
+      transition: color 0.15s;
+      word-break: break-all;
+    }
+    .footer a:hover,
+    .footer a:focus {
+      color: #fff;
+      text-decoration: underline;
+      outline: none;
+    }
+    .footer-bottom {
+      background: #181a1b;
+      color: #aaa;
+      text-align: center;
+      padding: 1.1em 0 0.7em 0;
+      font-size: 0.98em;
+      border-top: 1px solid #222;
+      margin-top: 0;
+      letter-spacing: 0.5px;
+    }
+    @media (max-width: 700px) {
+      .footer-content {
+        flex-direction: column;
+        gap: 1.2rem;
+        padding: 0 1rem 1.5rem 1rem;
+      }
+      .footer-content > div {
+        min-width: 0;
+      }
+    }
     /* ...existing code... */
   </style>
 </head>
@@ -100,7 +257,7 @@
         <li><a href="#contact" class="scrollto">Contact</a></li>
         <li><a href="https://store.hilestech.com" target="_blank" rel="noopener">Store</a></li>
       </ul>
-      <button id="darkModeToggle" aria-label="Toggle dark mode" style="background:none;border:none;font-size:1.5rem;cursor:pointer;margin-left:1rem;">🌙</button>
+      <button id="darkModeToggle" aria-label="Toggle dark mode">🌙</button>
       <div class="hamburger" id="hamburger" aria-label="Open navigation" tabindex="0">
         <span></span>
         <span></span>
@@ -225,6 +382,19 @@
     }
     toggle.addEventListener('click', () => {
       setTheme(!document.documentElement.classList.contains('dark-mode'));
+    });
+
+    // Responsive navbar hamburger logic
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    // Optional: close nav on link click (mobile)
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 900) navLinks.classList.remove('open');
+      });
     });
   </script>
 </body>
