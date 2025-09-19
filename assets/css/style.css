@@ -325,18 +325,6 @@ a:hover {
 }
 
 /* Hamburger and Dark Mode Toggle Alignment */
-#darkModeToggle {
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  cursor: pointer;
-  margin-left: 1rem;
-  padding: 0.2em 0.5em;
-  border-radius: 4px;
-  transition: background 0.15s;
-  align-self: center;
-}
-
 .hamburger {
   display: none;
   flex-direction: column;

@@ -21,7 +21,6 @@
           <a href="https://hilestech.etsy.com" target="_blank" rel="noopener">Etsy Store</a>
         </li>
       </ul>
-      <button id="darkModeToggle" aria-label="Toggle dark mode">🌙</button>
       <div class="hamburger" id="hamburger" aria-label="Open navigation" tabindex="0">
         <span></span>
         <span></span>
@@ -127,24 +126,8 @@
 
   <script src="assets/js/main.js"></script>
   <script>
-    // Dark mode toggle logic
-    const toggle = document.getElementById('darkModeToggle');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const savedTheme = localStorage.getItem('theme');
-    function setTheme(dark) {
-      document.documentElement.classList.toggle('dark-mode', dark);
-      toggle.textContent = dark ? '☀️' : '🌙';
-      localStorage.setItem('theme', dark ? 'dark' : 'light');
-    }
-    // Initial theme
-    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-      setTheme(true);
-    } else {
-      setTheme(false);
-    }
-    toggle.addEventListener('click', () => {
-      setTheme(!document.documentElement.classList.contains('dark-mode'));
-    });
+    // Set dark mode by default
+    document.documentElement.classList.add('dark-mode');
 
     // Responsive navbar hamburger logic
     const hamburger = document.getElementById('hamburger');
