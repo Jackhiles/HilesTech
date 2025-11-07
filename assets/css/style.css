@@ -654,3 +654,57 @@ a:hover {
     width: 100%;
   }
 }
+
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(2,6,23,0.12);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+  vertical-align: middle;
+  margin-top: 0.6rem;
+  display: inline-flex;
+}
+
+.social-btn svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+/* LinkedIn specific */
+.social-btn.linkedin {
+  background: #0A66C2; /* LinkedIn blue */
+  color: #fff;
+}
+.social-btn.linkedin:hover,
+.social-btn.linkedin:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(10,102,194,0.22);
+  opacity: 0.98;
+  outline: none;
+}
+
+/* Ensure good contrast in dark mode */
+.dark-mode .social-btn.linkedin {
+  background: linear-gradient(180deg,#0A66C2,#075aa6);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
+
+/* Small screens: keep layout tidy */
+@media (max-width: 600px) {
+  .social-btn {
+    margin-top: 0.5rem;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.9rem;
+  }
+}
