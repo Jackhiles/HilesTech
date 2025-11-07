@@ -135,7 +135,7 @@
         <div class="tool-card">
           <strong>Windows Autounattend File</strong>
           <p>Download my autounattend.xml for Windows deployment automation. This file automatically downloads and installs Chocolaty, and uses it to install software. Make sure to keep the computer connected to the internet via ethernet, as you most likely will not have any WiFi drivers installed.</p>
-          <a href="assets/tools/autounattend.xml" download="autounattend.xml" type="application/xml" class="btn" style="margin-top:0.5em;">Download autounattend.xml</a>
+          <a href="assets/tools/autounattend.xml" id="download-autounattend" download="autounattend.xml" type="application/xml" class="btn" style="margin-top:0.5em;">Download autounattend.xml</a>
         </div>
       </div>
     </div>
@@ -210,6 +210,42 @@
         if (window.innerWidth <= 900) navLinks.classList.remove('open');
       });
     });
+
+    // Improved mobile/file-download handling for autounattend.xml
+    (function() {
+      const dl = document.getElementById('download-autounattend');
+      if (!dl) return;
+      dl.addEventListener('click', async (e) => {
+        // only intercept when mobile or when native download support is unreliable
+        const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        const supportsDownload = 'download' in HTMLAnchorElement.prototype;
+        if (!isMobile && supportsDownload) {
+          // Let desktop browsers handle the native download
+          return;
+        }
+        e.preventDefault();
+        const url = dl.getAttribute('href');
+        const filename = dl.getAttribute('download') || 'autounattend.xml';
+        try {
+          const resp = await fetch(url, { cache: 'no-cache' });
+          if (!resp.ok) throw new Error('Fetch failed');
+          const blob = await resp.blob();
+          const blobUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = filename;
+          // Some mobile browsers require the link to be in the document
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          // revoke after a short delay to ensure the download started
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+        } catch (err) {
+          // Fallback: open file in new tab/window for viewing
+          window.open(url, '_blank', 'noopener');
+        }
+      });
+    })();
   </script>
 </body>
 </html>
