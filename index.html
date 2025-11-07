@@ -7,6 +7,18 @@
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="stylesheet" href="assets/css/style.css?v=1.1">
   <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Raleway:700&display=swap" rel="stylesheet">
+
+  <!-- Critical inline CSS for Homelab to avoid flash / layout issues if external CSS is delayed or cached -->
+  <style>
+    /* Ensure homelab section uses the same spacing and image behavior as other sections */
+    .homelab { background: #fff; padding: 3rem 0; color: #222; }
+    .homelab h2 { font-family: 'Raleway', sans-serif; font-size: 1.9rem; margin-bottom: 1rem; color: #0078d7; }
+    .homelab p, .homelab-experience { font-size: 1rem; color: #666; max-width: 70ch; margin-top: 0.5em; }
+    .homelab-figure img { max-width: 100%; height: auto; border-radius: 8px; display: block; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    /* Dark mode fallback for critical items */
+    .dark-mode .homelab { background: #23272a; color: #e0e0e0; }
+    .dark-mode .homelab h2, .dark-mode .homelab-experience h3 { color: #00bfff; }
+  </style>
 </head>
 <body>
   <nav class="navbar">
@@ -81,7 +93,7 @@
   </section>
 
   <!-- New Homelab section -->
-  <section class="homelab" id="homelab" style="padding:3rem 0;background:#fff;color:#222;">
+  <section class="homelab" id="homelab">
     <div class="container">
       <h2>Homelab</h2>
       <p>
