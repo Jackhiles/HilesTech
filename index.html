@@ -159,6 +159,47 @@
           <p>High-speed, reliable printer ideal for fast prototyping and production-quality parts.</p>
         </div>
       </div>
+
+      <!-- Gallery slideshow for 3D printing projects -->
+      <style>
+        /* Scoped gallery styles */
+        .gallery-wrap { margin-top:1.5rem; }
+        .gallery-stage { position:relative; overflow:hidden; border-radius:8px; background:#111; }
+        .gallery-stage img { width:100%; height:auto; display:block; opacity:0; transition:opacity .35s ease; }
+        .gallery-stage img.visible { opacity:1; }
+        .gallery-controls { position:absolute; top:50%; left:0; right:0; display:flex; justify-content:space-between; transform:translateY(-50%); pointer-events:none; }
+        .gallery-btn { pointer-events:auto; background:rgba(0,0,0,0.45); border:0; color:#fff; padding:.5rem .6rem; margin:0 .5rem; border-radius:6px; cursor:pointer; font-weight:700; }
+        .gallery-bottom { display:flex; align-items:center; justify-content:space-between; margin-top:.6rem; gap:1rem; flex-wrap:wrap; }
+        .gallery-thumbs { display:flex; gap:.4rem; overflow:auto; padding:4px 0; }
+        .gallery-thumb { width:64px; height:48px; object-fit:cover; border-radius:6px; opacity:.6; cursor:pointer; border:2px solid transparent; }
+        .gallery-thumb.active { opacity:1; border-color:#00bfff; }
+        .gallery-meta { color:#aaa; font-size:.95rem; }
+        @media (max-width:720px) {
+          .gallery-thumb { width:48px; height:36px; }
+          .gallery-btn { padding:.4rem .5rem; }
+        }
+      </style>
+
+      <div class="gallery-wrap" id="projects-gallery"
+           data-path="assets/img/Gallery/"
+           data-pattern="{n}.jpg"
+           data-count="18" aria-label="3D printing projects gallery">
+        <div class="gallery-stage" aria-live="polite" aria-atomic="true">
+          <!-- slides inserted by JS -->
+          <div class="gallery-controls" aria-hidden="false">
+            <button class="gallery-btn" id="gallery-prev" aria-label="Previous project">‹</button>
+            <button class="gallery-btn" id="gallery-next" aria-label="Next project">›</button>
+          </div>
+        </div>
+
+        <div class="gallery-bottom">
+          <div class="gallery-meta" id="gallery-counter" aria-hidden="false">0 / 0</div>
+          <div class="gallery-thumbs" id="gallery-thumbs" aria-hidden="false">
+            <!-- thumbnails inserted by JS -->
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -245,6 +286,128 @@
           window.open(url, '_blank', 'noopener');
         }
       });
+    })();
+
+    // Gallery slideshow logic (appends slides / thumbnails)
+    (function() {
+      const wrap = document.getElementById('projects-gallery');
+      if (!wrap) return;
+      const stage = wrap.querySelector('.gallery-stage');
+      const thumbsEl = document.getElementById('gallery-thumbs');
+      const counterEl = document.getElementById('gallery-counter');
+      const prevBtn = document.getElementById('gallery-prev');
+      const nextBtn = document.getElementById('gallery-next');
+
+      const path = wrap.dataset.path || 'assets/img/Gallery/';
+      const pattern = wrap.dataset.pattern || '{n}.jpg'; // {n} will be replaced with index
+      const count = parseInt(wrap.dataset.count || '18', 10);
+      let idx = 0;
+      let autoplayId = null;
+      const autoDelay = 4000;
+
+      // Build slides and thumbs
+      const slides = [];
+      for (let i=1;i<=count;i++) {
+        const filename = pattern.replace('{n}', i);
+        const src = path + filename;
+        const img = document.createElement('img');
+        img.dataset.index = i-1;
+        img.src = src;
+        img.alt = `Project ${i}`;
+        img.loading = 'lazy';
+        // when loaded add class visible if first slide
+        img.addEventListener('load', () => {
+          if (parseInt(img.dataset.index,10) === idx) img.classList.add('visible');
+        });
+        slides.push(img);
+
+        // thumbnail
+        const t = document.createElement('img');
+        t.src = src;
+        t.className = 'gallery-thumb' + (i-1===0 ? ' active' : '');
+        t.alt = `Thumbnail ${i}`;
+        t.dataset.index = i-1;
+        t.loading = 'lazy';
+        t.addEventListener('click', () => { goTo(parseInt(t.dataset.index,10)); pauseAutoplay(); });
+        thumbsEl.appendChild(t);
+      }
+
+      // Insert first slide now and preload others lazily (keeps DOM small)
+      slides.forEach((s, i) => {
+        if (i === 0) {
+          s.classList.add('visible');
+        } else {
+          s.style.display = 'none';
+        }
+        stage.insertBefore(s, stage.firstChild);
+      });
+
+      function updateCounter() {
+        counterEl.textContent = `${idx+1} / ${count}`;
+      }
+
+      function show(index) {
+        if (index === idx) return;
+        const prev = stage.querySelector('img.visible');
+        if (prev) {
+          prev.classList.remove('visible');
+          // hide previous after transition
+          setTimeout(() => { if (!prev.classList.contains('visible')) prev.style.display = 'none'; }, 350);
+        }
+        const next = slides[index];
+        next.style.display = '';
+        // force reflow then show for transition
+        void next.offsetWidth;
+        next.classList.add('visible');
+
+        // update thumbs
+        thumbsEl.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+        const activeThumb = thumbsEl.querySelector(`.gallery-thumb[data-index="${index}"]`);
+        if (activeThumb) activeThumb.classList.add('active');
+
+        idx = index;
+        updateCounter();
+      }
+
+      function goTo(i) {
+        const to = (i + count) % count;
+        show(to);
+      }
+      function next() { goTo(idx+1); }
+      function prev() { goTo(idx-1); }
+
+      prevBtn.addEventListener('click', () => { prev(); pauseAutoplay(); });
+      nextBtn.addEventListener('click', () => { next(); pauseAutoplay(); });
+
+      // keyboard
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { prev(); pauseAutoplay(); }
+        if (e.key === 'ArrowRight') { next(); pauseAutoplay(); }
+      });
+
+      // touch swipe
+      let touchStartX = null;
+      stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, {passive:true});
+      stage.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 30) { if (dx > 0) prev(); else next(); pauseAutoplay(); }
+        touchStartX = null;
+      }, {passive:true});
+
+      // Autoplay
+      function startAutoplay() {
+        if (autoplayId) return;
+        autoplayId = setInterval(next, autoDelay);
+      }
+      function pauseAutoplay() {
+        if (!autoplayId) return;
+        clearInterval(autoplayId);
+        autoplayId = null;
+      }
+      // start by default on non-mobile
+      if (!/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) startAutoplay();
+      updateCounter();
     })();
   </script>
 </body>
