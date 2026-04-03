@@ -498,6 +498,10 @@ a:hover {
   background: #23272a;
   color: #e0e0e0;
 }
+.dark-mode .certifications p,
+.dark-mode .certifications h3 {
+  color: #cfcfcf;
+}
 .cert-list {
   list-style: none;
   padding: 0;
