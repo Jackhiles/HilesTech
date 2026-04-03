@@ -5,24 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>HilesTech</title>
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="stylesheet" href="assets/css/style.css?v=1.1">
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Raleway:700&display=swap" rel="stylesheet">
-
-  <!-- Critical inline CSS for Homelab to avoid flash / layout issues if external CSS is delayed or cached -->
-  <style>
-    /* Ensure homelab section uses the same spacing and image behavior as other sections */
-    .homelab { background: #fff; padding: 3rem 0; color: #222; }
-    .homelab h2 { font-family: 'Raleway', sans-serif; font-size: 1.9rem; margin-bottom: 1rem; color: #0078d7; }
-    .homelab p, .homelab-experience { font-size: 1rem; color: #666; max-width: 70ch; margin-top: 0.5em; }
-    .homelab-figure img { max-width: 100%; height: auto; border-radius: 8px; display: block; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-    /* Dark mode fallback for critical items */
-    .dark-mode .homelab { background: #23272a; color: #e0e0e0; }
-    .dark-mode .homelab h2, .dark-mode .homelab-experience h3 { color: #00bfff; }
-  </style>
+  <link rel="stylesheet" href="assets/css/style.css?v=2.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Raleway:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
+
   <nav class="navbar">
-    <div class="container">
+    <div class="container nav-inner">
       <div class="logo">Hiles<span>Tech</span></div>
       <ul class="nav-links" id="navLinks">
         <li><a href="#home" class="scrollto">Home</a></li>
@@ -30,131 +19,107 @@
         <li><a href="#homelab" class="scrollto">Homelab</a></li>
         <li><a href="#tools" class="scrollto">Tools</a></li>
         <li><a href="#printing" class="scrollto">3D Printing</a></li>
-        <li>
-          <a href="https://hilestech.etsy.com" target="_blank" rel="noopener">Etsy Store</a>
-        </li>
+        <li><a href="https://hilestech.etsy.com" target="_blank" rel="noopener">Etsy Store</a></li>
       </ul>
-      <div class="hamburger" id="hamburger" aria-label="Open navigation" tabindex="0">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
+      <button class="hamburger" id="hamburger" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </nav>
 
   <section class="hero" id="home">
-    <div class="container">
-      <h1>Welcome to Hiles<span>Tech</span></h1>
-      <p>CompTIA Certified IT Professional &mdash; Helpdesk, Cloud Support &amp; Automation</p>
-      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;">
+    <div class="container hero-content">
+      <h1>Hiles<span>Tech</span></h1>
+      <p class="hero-sub">CompTIA Certified IT Professional &mdash; Helpdesk, Cloud Support &amp; Automation</p>
+      <div class="hero-btns">
         <a href="#about" class="btn scrollto">About Me</a>
-        <a href="assets/resume/Jack_Hiles_Resume.pdf" class="btn" style="background:transparent;border:2px solid #fff;color:#fff;" download>Download Resume</a>
+        <a href="assets/resume/Jack_Hiles_Resume.pdf" class="btn btn-outline" download>Download Resume</a>
       </div>
     </div>
   </section>
 
-  <section class="about" id="about">
-    <div class="container about-content">
-      <div>
-        <h2>About me</h2>
-        <p>
-          CompTIA A+ and Network+ certified IT professional with 3 years of hands-on helpdesk experience supporting 100+ users
-          in an enterprise environment. Promoted from intern to Lead Helpdesk Technician based on performance and initiative.
-          Developed automation scripts that reduced ticket resolution time by 30%. Currently pursuing a degree in computer
-          programming. Passionate about cloud infrastructure, virtualization, and building reliable systems.
-        </p>
-        <h3>Skills</h3>
-        <ul style="margin-top:0.5em;">
-          <li>Windows, Linux, Windows Server, Microsoft 365, Active Directory</li>
-          <li>Networking, PC building &amp; maintenance, troubleshooting</li>
-          <li>Remote access tools: Splashtop, AnyDesk, Microsoft Remote Desktop</li>
-          <li>Python, PowerShell, batch scripting &amp; automation</li>
-          <li>HTML, CSS, JavaScript, MySQL, WordPress</li>
-          <li>Virtualization: Proxmox, Docker, cloud infrastructure</li>
-          <li>Leadership, documentation, customer service, time management</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="certifications" id="certifications">
+  <section class="section" id="about">
     <div class="container">
-      <h2>Certifications &amp; Experience</h2>
-      <ul class="cert-list">
-        <li>
-          <span class="cert-badge">CompTIA A+</span>
-          Industry-standard certification for IT support and troubleshooting. (2024)
-        </li>
-        <li>
-          <span class="cert-badge">CompTIA Network+</span>
-          Networking knowledge covering installation, configuration, and troubleshooting of networks. (2025)
-        </li>
-        <li>
-          <span class="cert-badge">CompTIA ITF+</span>
-          Foundational IT knowledge and skills. (2023)
-        </li>
-      </ul>
-      <div style="margin-top:1.5em;">
-        <h3 style="margin-bottom:0.5em;">Experience</h3>
-        <p style="color:#666; max-width:70ch;">
-          3 years of hands-on IT experience as Lead Helpdesk Technician, providing Tier 1 &amp; 2 support for 100+ users.
-          Developed PowerShell and Python automation scripts that reduced ticket resolution time by 30%. Managed hardware,
-          software, networking, Active Directory, and enterprise documentation. Promoted from intern to lead technician
-          based on performance and initiative.
-        </p>
-        <a href="assets/resume/Jack_Hiles_Resume.pdf" class="btn" style="margin-top:1rem;display:inline-block;" download>Download My Resume</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- New Homelab section -->
-  <section class="homelab" id="homelab">
-    <div class="container">
-      <h2>Homelab</h2>
-      <p>
-        I run a home lab that hosts virtualization, networking and containerized services used for learning,
-        backups and self-hosted apps. Typical services include Proxmox, Unraid, Pi-hole, containerized web
-        and media services (Nginx, Pterodactyl, Jellyfin, Navidrome, Kiwix, etc.), and tools for automation
-        and backups. Below is a snapshot of the dashboard and services I maintain.
+      <h2 class="section-title">About Me</h2>
+      <p class="section-text">
+        CompTIA A+ and Network+ certified IT professional with 3 years of hands-on helpdesk experience supporting 100+ users
+        in an enterprise environment. Promoted from intern to Lead Helpdesk Technician based on performance and initiative.
+        Developed automation scripts that reduced ticket resolution time by 30%. Currently pursuing a degree in computer
+        programming, with a passion for cloud infrastructure, virtualization, and building reliable systems.
       </p>
+      <h3 class="subsection-title">Skills</h3>
+      <ul class="skill-list">
+        <li>Windows, Linux, Windows Server, Microsoft 365, Active Directory</li>
+        <li>Networking, PC building &amp; maintenance, troubleshooting</li>
+        <li>Remote access: Splashtop, AnyDesk, Microsoft Remote Desktop</li>
+        <li>Python, PowerShell, batch scripting &amp; automation</li>
+        <li>HTML, CSS, JavaScript, MySQL, WordPress</li>
+        <li>Virtualization: Proxmox, Docker, cloud infrastructure</li>
+        <li>Leadership, documentation, customer service, time management</li>
+      </ul>
+    </div>
+  </section>
 
+  <section class="section section-alt" id="certifications">
+    <div class="container">
+      <h2 class="section-title">Certifications &amp; Experience</h2>
+      <ul class="cert-list">
+        <li><span class="cert-badge">CompTIA A+</span> Industry-standard certification for IT support and troubleshooting. (2024)</li>
+        <li><span class="cert-badge">CompTIA Network+</span> Networking — installation, configuration, and troubleshooting. (2025)</li>
+        <li><span class="cert-badge">CompTIA ITF+</span> Foundational IT knowledge and skills. (2023)</li>
+      </ul>
+      <div class="experience-block">
+        <h3 class="subsection-title">Experience</h3>
+        <p class="section-text">
+          3 years as Lead Helpdesk Technician providing Tier 1 &amp; 2 support for 100+ users. Developed PowerShell and Python
+          automation scripts that reduced ticket resolution time by 30%. Managed hardware, software, networking, Active Directory,
+          and enterprise documentation. Promoted from intern to lead technician based on performance and initiative.
+        </p>
+        <a href="assets/resume/Jack_Hiles_Resume.pdf" class="btn" style="margin-top:1.2rem;display:inline-block;" download>Download My Resume</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="homelab">
+    <div class="container">
+      <h2 class="section-title">Homelab</h2>
+      <p class="section-text">
+        I run a homelab hosting virtualization, networking, and containerized services for learning, backups, and self-hosted apps.
+        Services include Proxmox, Unraid, Pi-hole, Nginx, Pterodactyl, Jellyfin, Navidrome, Kiwix, and tools for automation and backups.
+        Below is a snapshot of the dashboard and services I maintain.
+      </p>
       <figure class="homelab-figure">
         <img src="assets/img/Homelab.png" alt="Homelab dashboard overview">
-        <figcaption>
-          Dashboard overview — virtualization, containers, network services and media servers all managed centrally.
-        </figcaption>
+        <figcaption>Dashboard overview — virtualization, containers, network services and media servers all managed centrally.</figcaption>
       </figure>
-
       <div class="homelab-experience">
-        <h3>My experience</h3>
-        <p>
-          Setting this up taught me practical skills in virtualization, storage and backups, networking (VLANs, DNS),
-          container orchestration and service monitoring. I focus on reliable backups, automated deployments and
+        <h3 class="subsection-title">What I learned</h3>
+        <p class="section-text">
+          Setting this up gave me practical skills in virtualization, storage and backups, networking (VLANs, DNS),
+          container orchestration, and service monitoring. I focus on reliable backups, automated deployments, and
           keeping services isolated while maintaining easy access for development and media consumption.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="tools" id="tools">
+  <section class="section section-alt" id="tools">
     <div class="container">
-      <h2>Tools</h2>
+      <h2 class="section-title">Tools</h2>
       <div class="tool-list">
         <div class="tool-card">
           <strong>Windows Autounattend File</strong>
-          <p>Download my autounattend.xml for Windows deployment automation. This file automatically downloads and installs Chocolaty, and uses it to install software. Make sure to keep the computer connected to the internet via ethernet, as you most likely will not have any WiFi drivers installed.</p>
-          <a href="assets/tools/autounattend.xml" id="download-autounattend" download="autounattend.xml" type="application/xml" class="btn" style="margin-top:0.5em;">Download autounattend.xml</a>
+          <p>Download my autounattend.xml for Windows deployment automation. Automatically downloads and installs Chocolatey and uses it to install software. Keep the computer connected via ethernet during setup — WiFi drivers may not be available yet.</p>
+          <a href="assets/tools/autounattend.xml" id="download-autounattend" download="autounattend.xml" class="btn" style="margin-top:0.8rem;">Download autounattend.xml</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="printing" id="printing">
+  <section class="section" id="printing">
     <div class="container">
-      <h2>3D Printing</h2>
-      <p style="margin-top:0.5em; color:#aaa; font-size:1.08em;">
-        These are the printers I use for my store.
-      </p>
+      <h2 class="section-title">3D Printing</h2>
+      <p class="section-text">These are the printers I use for my store.</p>
       <div class="printer-tiles">
         <div class="printer-tile">
           <img src="assets/img/A1Mini.png" alt="A1 Mini">
@@ -162,52 +127,27 @@
           <p>Compact and precise 3D printer for small, detailed parts.</p>
         </div>
         <div class="printer-tile">
-          <img src="assets/img/BambuP1S.jpg" alt="Bambu Labs P1S">
+          <img src="assets/img/BambuP1S.jpg" alt="Bambu Lab P1S">
           <h3>Bambu Lab P1S</h3>
           <p>High-speed, reliable printer ideal for fast prototyping and production-quality parts.</p>
         </div>
       </div>
-
-      <!-- Gallery slideshow for 3D printing projects -->
-      <style>
-        /* Scoped gallery styles */
-        .gallery-wrap { margin-top:1.5rem; }
-        .gallery-stage { position:relative; overflow:hidden; border-radius:8px; background:#111; }
-        .gallery-stage img { width:100%; height:auto; display:block; opacity:0; transition:opacity .35s ease; }
-        .gallery-stage img.visible { opacity:1; }
-        .gallery-controls { position:absolute; top:50%; left:0; right:0; display:flex; justify-content:space-between; transform:translateY(-50%); pointer-events:none; }
-        .gallery-btn { pointer-events:auto; background:rgba(0,0,0,0.45); border:0; color:#fff; padding:.5rem .6rem; margin:0 .5rem; border-radius:6px; cursor:pointer; font-weight:700; }
-        .gallery-bottom { display:flex; align-items:center; justify-content:space-between; margin-top:.6rem; gap:1rem; flex-wrap:wrap; }
-        .gallery-thumbs { display:flex; gap:.4rem; overflow:auto; padding:4px 0; }
-        .gallery-thumb { width:64px; height:48px; object-fit:cover; border-radius:6px; opacity:.6; cursor:pointer; border:2px solid transparent; }
-        .gallery-thumb.active { opacity:1; border-color:#00bfff; }
-        .gallery-meta { color:#aaa; font-size:.95rem; }
-        @media (max-width:720px) {
-          .gallery-thumb { width:48px; height:36px; }
-          .gallery-btn { padding:.4rem .5rem; }
-        }
-      </style>
 
       <div class="gallery-wrap" id="projects-gallery"
            data-path="assets/img/Gallery/"
            data-pattern="{n}.jpg"
            data-count="18" aria-label="3D printing projects gallery">
         <div class="gallery-stage" aria-live="polite" aria-atomic="true">
-          <!-- slides inserted by JS -->
           <div class="gallery-controls" aria-hidden="false">
-            <button class="gallery-btn" id="gallery-prev" aria-label="Previous project">‹</button>
-            <button class="gallery-btn" id="gallery-next" aria-label="Next project">›</button>
+            <button class="gallery-btn" id="gallery-prev" aria-label="Previous project">&#8249;</button>
+            <button class="gallery-btn" id="gallery-next" aria-label="Next project">&#8250;</button>
           </div>
         </div>
-
         <div class="gallery-bottom">
-          <div class="gallery-meta" id="gallery-counter" aria-hidden="false">0 / 0</div>
-          <div class="gallery-thumbs" id="gallery-thumbs" aria-hidden="false">
-            <!-- thumbnails inserted by JS -->
-          </div>
+          <div class="gallery-meta" id="gallery-counter">0 / 0</div>
+          <div class="gallery-thumbs" id="gallery-thumbs"></div>
         </div>
       </div>
-
     </div>
   </section>
 
@@ -215,16 +155,9 @@
     <div class="container footer-content">
       <div>
         <h4>Contact</h4>
-        <p>
-          Email: <a href="/cdn-cgi/l/email-protection#abc2c5cdc4ebc3c2c7ced8dfcec8c385c8c4c6"><span class="__cf_email__" data-cfemail="573e393138173f3e3b32242332343f7934383a">[email&#160;protected]</span></a><br>
-        </p>
-
-        <!-- LinkedIn profile button -->
-        <a class="social-btn linkedin" href="https://www.linkedin.com/in/jack-hiles-4281aa358" target="_blank" rel="noopener noreferrer" aria-label="Open Jack Hiles LinkedIn profile">
-          <!-- inline LinkedIn SVG icon -->
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-            <path d="M4.98 3.5C4.98 4.88 3.86 6 2.48 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 8.99h4.96V24H0V8.99zM8.5 8.99h4.76v2.04h.07c.66-1.25 2.28-2.56 4.7-2.56 5.03 0 5.96 3.31 5.96 7.61V24h-4.96v-6.31c0-1.51-.03-3.46-2.11-3.46-2.11 0-2.43 1.64-2.43 3.36V24H8.5V8.99z"/>
-          </svg>
+        <p><a href="mailto:jackehiles@hilestech.com">jackehiles@hilestech.com</a></p>
+        <a class="social-btn linkedin" href="https://www.linkedin.com/in/jack-hiles-4281aa358" target="_blank" rel="noopener noreferrer" aria-label="Jack Hiles on LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.48 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 8.99h4.96V24H0V8.99zM8.5 8.99h4.76v2.04h.07c.66-1.25 2.28-2.56 4.7-2.56 5.03 0 5.96 3.31 5.96 7.61V24h-4.96v-6.31c0-1.51-.03-3.46-2.11-3.46-2.11 0-2.43 1.64-2.43 3.36V24H8.5V8.99z"/></svg>
           <span>LinkedIn</span>
         </a>
       </div>
@@ -237,66 +170,50 @@
         <a href="https://hilestech.etsy.com" target="_blank" rel="noopener">Etsy Store</a>
       </div>
     </div>
-    <div class="footer-bottom">
-      &copy; 2026 HilesTech. All rights reserved.
-    </div>
+    <div class="footer-bottom">&copy; 2026 HilesTech. All rights reserved.</div>
   </footer>
 
-  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="assets/js/main.js?v=1.1"></script>
+  <script src="assets/js/main.js?v=2.0"></script>
   <script>
-    // Set dark mode by default
-    document.documentElement.classList.add('dark-mode');
-
-    // Responsive navbar hamburger logic
+    // Hamburger menu
     const hamburger = document.getElementById('hamburger');
     const navLinks = document.getElementById('navLinks');
-    hamburger.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
-    });
-    // Optional: close nav on link click (mobile)
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         if (window.innerWidth <= 900) navLinks.classList.remove('open');
       });
     });
 
-    // Improved mobile/file-download handling for autounattend.xml
+    // Smooth scroll
+    document.querySelectorAll('.scrollto').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const target = document.getElementById(this.getAttribute('href').replace('#',''));
+        if (target) { e.preventDefault(); window.scrollTo({ top: target.offsetTop - 20, behavior: 'smooth' }); }
+      });
+    });
+
+    // Mobile download fallback
     (function() {
       const dl = document.getElementById('download-autounattend');
       if (!dl) return;
       dl.addEventListener('click', async (e) => {
-        // only intercept when mobile or when native download support is unreliable
         const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-        const supportsDownload = 'download' in HTMLAnchorElement.prototype;
-        if (!isMobile && supportsDownload) {
-          // Let desktop browsers handle the native download
-          return;
-        }
+        if (!isMobile && 'download' in HTMLAnchorElement.prototype) return;
         e.preventDefault();
-        const url = dl.getAttribute('href');
-        const filename = dl.getAttribute('download') || 'autounattend.xml';
         try {
-          const resp = await fetch(url, { cache: 'no-cache' });
-          if (!resp.ok) throw new Error('Fetch failed');
+          const resp = await fetch(dl.getAttribute('href'), { cache: 'no-cache' });
+          if (!resp.ok) throw new Error();
           const blob = await resp.blob();
           const blobUrl = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = blobUrl;
-          a.download = filename;
-          // Some mobile browsers require the link to be in the document
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          // revoke after a short delay to ensure the download started
+          const a = Object.assign(document.createElement('a'), { href: blobUrl, download: dl.getAttribute('download') || 'autounattend.xml' });
+          document.body.appendChild(a); a.click(); a.remove();
           setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
-        } catch (err) {
-          // Fallback: open file in new tab/window for viewing
-          window.open(url, '_blank', 'noopener');
-        }
+        } catch { window.open(dl.getAttribute('href'), '_blank', 'noopener'); }
       });
     })();
 
-    // Gallery slideshow logic (appends slides / thumbnails)
+    // Gallery slideshow
     (function() {
       const wrap = document.getElementById('projects-gallery');
       if (!wrap) return;
@@ -305,109 +222,51 @@
       const counterEl = document.getElementById('gallery-counter');
       const prevBtn = document.getElementById('gallery-prev');
       const nextBtn = document.getElementById('gallery-next');
-
-      const path = wrap.dataset.path || 'assets/img/Gallery/';
-      const pattern = wrap.dataset.pattern || '{n}.jpg'; // {n} will be replaced with index
       const count = parseInt(wrap.dataset.count || '18', 10);
-      let idx = 0;
-      let autoplayId = null;
-      const autoDelay = 4000;
-
-      // Build slides and thumbs
+      const path = wrap.dataset.path || 'assets/img/Gallery/';
+      const pattern = wrap.dataset.pattern || '{n}.jpg';
+      let idx = 0, autoplayId = null;
       const slides = [];
-      for (let i=1;i<=count;i++) {
-        const filename = pattern.replace('{n}', i);
-        const src = path + filename;
-        const img = document.createElement('img');
-        img.dataset.index = i-1;
-        img.src = src;
-        img.alt = `Project ${i}`;
-        img.loading = 'lazy';
-        // when loaded add class visible if first slide
-        img.addEventListener('load', () => {
-          if (parseInt(img.dataset.index,10) === idx) img.classList.add('visible');
-        });
-        slides.push(img);
 
-        // thumbnail
+      for (let i = 1; i <= count; i++) {
+        const src = path + pattern.replace('{n}', i);
+        const img = document.createElement('img');
+        img.dataset.index = i - 1; img.src = src; img.alt = `Project ${i}`; img.loading = 'lazy';
+        img.addEventListener('load', () => { if (+img.dataset.index === idx) img.classList.add('visible'); });
+        slides.push(img);
         const t = document.createElement('img');
-        t.src = src;
-        t.className = 'gallery-thumb' + (i-1===0 ? ' active' : '');
-        t.alt = `Thumbnail ${i}`;
-        t.dataset.index = i-1;
-        t.loading = 'lazy';
-        t.addEventListener('click', () => { goTo(parseInt(t.dataset.index,10)); pauseAutoplay(); });
+        t.src = src; t.className = 'gallery-thumb' + (i === 1 ? ' active' : '');
+        t.alt = `Thumbnail ${i}`; t.dataset.index = i - 1; t.loading = 'lazy';
+        t.addEventListener('click', () => { goTo(+t.dataset.index); pauseAutoplay(); });
         thumbsEl.appendChild(t);
       }
 
-      // Insert first slide now and preload others lazily (keeps DOM small)
-      slides.forEach((s, i) => {
-        if (i === 0) {
-          s.classList.add('visible');
-        } else {
-          s.style.display = 'none';
-        }
-        stage.insertBefore(s, stage.firstChild);
-      });
+      slides.forEach((s, i) => { if (i !== 0) s.style.display = 'none'; else s.classList.add('visible'); stage.insertBefore(s, stage.firstChild); });
+      counterEl.textContent = `1 / ${count}`;
 
-      function updateCounter() {
-        counterEl.textContent = `${idx+1} / ${count}`;
-      }
-
-      function show(index) {
-        if (index === idx) return;
+      function show(i) {
+        if (i === idx) return;
         const prev = stage.querySelector('img.visible');
-        if (prev) {
-          prev.classList.remove('visible');
-          // hide previous after transition
-          setTimeout(() => { if (!prev.classList.contains('visible')) prev.style.display = 'none'; }, 350);
-        }
-        const next = slides[index];
-        next.style.display = '';
-        // force reflow then show for transition
-        void next.offsetWidth;
-        next.classList.add('visible');
-
-        // update thumbs
+        if (prev) { prev.classList.remove('visible'); setTimeout(() => { if (!prev.classList.contains('visible')) prev.style.display = 'none'; }, 350); }
+        slides[i].style.display = ''; void slides[i].offsetWidth; slides[i].classList.add('visible');
         thumbsEl.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
-        const activeThumb = thumbsEl.querySelector(`.gallery-thumb[data-index="${index}"]`);
-        if (activeThumb) activeThumb.classList.add('active');
-
-        idx = index;
-        updateCounter();
+        const at = thumbsEl.querySelector(`.gallery-thumb[data-index="${i}"]`);
+        if (at) at.classList.add('active');
+        idx = i; counterEl.textContent = `${idx + 1} / ${count}`;
       }
-
-      function goTo(i) {
-        const to = (i + count) % count;
-        show(to);
-      }
-      function next() { goTo(idx+1); }
-      function prev() { goTo(idx-1); }
+      function goTo(i) { show((i + count) % count); }
+      function next() { goTo(idx + 1); }
+      function prev() { goTo(idx - 1); }
+      function pauseAutoplay() { clearInterval(autoplayId); autoplayId = null; }
 
       prevBtn.addEventListener('click', () => { prev(); pauseAutoplay(); });
       nextBtn.addEventListener('click', () => { next(); pauseAutoplay(); });
-
-      // keyboard
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') { prev(); pauseAutoplay(); }
-        if (e.key === 'ArrowRight') { next(); pauseAutoplay(); }
-      });
-
-      // touch swipe
-      let touchStartX = null;
-      stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, {passive:true});
-      stage.addEventListener('touchend', (e) => {
-        if (touchStartX === null) return;
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        if (Math.abs(dx) > 30) { if (dx > 0) prev(); else next(); pauseAutoplay(); }
-        touchStartX = null;
-      }, {passive:true});
-
-      // Autoplay
-      function startAutoplay() {
-        if (autoplayId) return;
-        autoplayId = setInterval(next, autoDelay);
-      }
-      function pauseAutoplay() {
-        if (!autoplayId) return;
-        clearInte
+      window.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { prev(); pauseAutoplay(); } if (e.key === 'ArrowRight') { next(); pauseAutoplay(); } });
+      let tx = null;
+      stage.addEventListener('touchstart', e => { tx = e.changedTouches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 30) { dx > 0 ? prev() : next(); pauseAutoplay(); } tx = null; }, { passive: true });
+      autoplayId = setInterval(next, 4000);
+    })();
+  </script>
+</body>
+</html>
