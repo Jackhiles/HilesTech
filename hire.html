@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jack Hiles - Available for Hire</title>
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0f1a;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 800px;
+    background: linear-gradient(145deg, #0d1525 0%, #111827 60%, #0d1525 100%);
+    border: 1px solid #1e3a5f;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Accent line top */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #2f81f7, #58a6ff, #2f81f7);
+  }
+
+  .header {
+    padding: 40px 48px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .header-left { flex: 1; }
+
+  .available-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(47, 129, 247, 0.12);
+    border: 1px solid rgba(47, 129, 247, 0.3);
+    border-radius: 30px;
+    padding: 6px 16px;
+    margin-bottom: 20px;
+  }
+
+  .badge-dot {
+    width: 8px; height: 8px;
+    background: #2f81f7;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .badge-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: #58a6ff;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .name {
+    font-size: 42px;
+    font-weight: 800;
+    color: #e6edf3;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .name span { color: #2f81f7; }
+
+  .title {
+    font-size: 16px;
+    font-weight: 500;
+    color: #8b949e;
+    margin-bottom: 20px;
+    letter-spacing: 0.3px;
+  }
+
+  .tagline {
+    font-size: 15px;
+    color: #c9d1d9;
+    line-height: 1.7;
+    max-width: 420px;
+  }
+
+  .stats {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-end;
+  }
+
+  .stat-box {
+    background: rgba(47, 129, 247, 0.08);
+    border: 1px solid rgba(47, 129, 247, 0.2);
+    border-radius: 12px;
+    padding: 16px 20px;
+    text-align: center;
+    min-width: 130px;
+  }
+
+  .stat-number {
+    font-size: 28px;
+    font-weight: 800;
+    color: #2f81f7;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: #8b949e;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #1e3a5f, transparent);
+    margin: 0 48px;
+  }
+
+  .skills-section {
+    padding: 28px 48px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #2f81f7;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid #1e2d3d;
+    border-radius: 8px;
+    padding: 10px 14px;
+  }
+
+  .skill-icon {
+    width: 28px; height: 28px;
+    background: rgba(47, 129, 247, 0.15);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .skill-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: #c9d1d9;
+    line-height: 1.3;
+  }
+
+  .certs-section {
+    padding: 0 48px 28px;
+  }
+
+  .certs-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .cert-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(47, 129, 247, 0.1);
+    border: 1px solid rgba(47, 129, 247, 0.25);
+    border-radius: 8px;
+    padding: 8px 14px;
+  }
+
+  .cert-check {
+    color: #2f81f7;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .cert-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e6edf3;
+  }
+
+  .cert-year {
+    font-size: 11px;
+    color: #8b949e;
+  }
+
+  .footer {
+    background: rgba(47, 129, 247, 0.06);
+    border-top: 1px solid #1e3a5f;
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-info {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .footer-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #8b949e;
+  }
+
+  .footer-item span:first-child { color: #2f81f7; font-size: 15px; }
+
+  .cta {
+    background: #2f81f7;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 8px;
+    letter-spacing: 0.3px;
+  }
+
+  .brings-section {
+    padding: 0 48px 28px;
+  }
+
+  .brings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .bring-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #c9d1d9;
+  }
+
+  .bring-check {
+    width: 18px; height: 18px;
+    background: rgba(47, 129, 247, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #2f81f7;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .back-link {
+    display: block;
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #8b949e;
+    text-decoration: none;
+  }
+
+  .back-link:hover { color: #58a6ff; }
+
+  .footer a, .cta {
+    text-decoration: none;
+  }
+
+  .cta:hover { background: #2670d8; }
+</style>
+</head>
+<body>
+<a class="back-link" href="index.html">&larr; Back to HilesTech.com</a>
+<div class="card">
+
+  <div class="header">
+    <div class="header-left">
+      <div class="available-badge">
+        <div class="badge-dot"></div>
+        <span class="badge-text">Available for Hire</span>
+      </div>
+      <div class="name">Jack <span>Hiles</span></div>
+      <div class="title">Systems Administrator &nbsp;·&nbsp; IT Infrastructure &nbsp;·&nbsp; Automation</div>
+      <div class="tagline">
+        I love solving hard IT problems and helping people get back to work. 
+        3 years of enterprise experience, a production homelab, and a genuine 
+        passion for technology since I was a kid. Looking for my next opportunity 
+        in IT — remote or local PA.
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-number">3+</div>
+        <div class="stat-label">Years IT Exp.</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">100+</div>
+        <div class="stat-label">Users Supported</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">20+</div>
+        <div class="stat-label">Services Hosted</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="skills-section">
+    <div class="section-label">I can help with</div>
+    <div class="skills-grid">
+      <div class="skill-item"><div class="skill-icon">🖥️</div><div class="skill-text">Windows Server & Active Directory</div></div>
+      <div class="skill-item"><div class="skill-icon">🐧</div><div class="skill-text">Linux Administration</div></div>
+      <div class="skill-item"><div class="skill-icon">🐳</div><div class="skill-text">Docker & Proxmox Virtualization</div></div>
+      <div class="skill-item"><div class="skill-icon">🔒</div><div class="skill-text">Firewall & Network Security</div></div>
+      <div class="skill-item"><div class="skill-icon">☁️</div><div class="skill-text">Microsoft 365 & Azure AD</div></div>
+      <div class="skill-item"><div class="skill-icon">⚡</div><div class="skill-text">PowerShell & Python Automation</div></div>
+      <div class="skill-item"><div class="skill-icon">🌐</div><div class="skill-text">Nginx, DNS & Cloudflare</div></div>
+      <div class="skill-item"><div class="skill-icon">💾</div><div class="skill-text">Veeam Backup & TrueNAS Storage</div></div>
+      <div class="skill-item"><div class="skill-icon">🎧</div><div class="skill-text">Helpdesk & End-User Support</div></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="certs-section" style="padding-top: 28px;">
+    <div class="section-label">Certifications</div>
+    <div class="certs-row">
+      <div class="cert-badge"><span class="cert-check">✓</span><span class="cert-name">CompTIA A+</span><span class="cert-year">2024</span></div>
+      <div class="cert-badge"><span class="cert-check">✓</span><span class="cert-name">CompTIA Network+</span><span class="cert-year">2025</span></div>
+      <div class="cert-badge"><span class="cert-check">✓</span><span class="cert-name">CompTIA ITF+</span><span class="cert-year">2023</span></div>
+      <div class="cert-badge"><span class="cert-check">⏳</span><span class="cert-name">CompTIA Security+</span><span class="cert-year">In Progress</span></div>
+    </div>
+  </div>
+
+  <div class="divider" style="margin-top: 28px;"></div>
+
+  <div class="brings-section" style="padding-top: 28px;">
+    <div class="section-label">What I bring to your team</div>
+    <div class="brings-grid">
+      <div class="bring-item"><div class="bring-check">✓</div>Promoted intern → Lead Tech in 4 months</div>
+      <div class="bring-item"><div class="bring-check">✓</div>Self-driven — built enterprise homelab solo</div>
+      <div class="bring-item"><div class="bring-check">✓</div>Reduced ticket resolution time by 30%</div>
+      <div class="bring-item"><div class="bring-check">✓</div>Clear communicator with non-technical users</div>
+      <div class="bring-item"><div class="bring-check">✓</div>Strong documentation & process builder</div>
+      <div class="bring-item"><div class="bring-check">✓</div>Genuine passion for IT — not just a job</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-info">
+      <div class="footer-item"><span>📍</span><span>Cresson, PA — Open to Remote & Local</span></div>
+      <div class="footer-item"><span>✅</span><span>Authorized to work in the U.S.</span></div>
+      <div class="footer-item"><span>🌐</span><a href="index.html" style="color:#8b949e;">HilesTech.com</a></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a class="cta" style="background:transparent;border:1px solid #2f81f7;color:#58a6ff;" href="assets/resume/Jack_Hiles_Resume.pdf" download>Download Resume</a>
+      <a class="cta" href="mailto:jackehiles@hilestech.com">Let's Connect →</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
