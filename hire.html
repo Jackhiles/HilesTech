@@ -313,6 +313,22 @@
   }
 
   .cta:hover { background: #2670d8; }
+
+  @media (max-width: 720px) {
+    .header { flex-direction: column; padding: 32px 24px 24px; }
+    .stats { flex-direction: row; align-items: stretch; width: 100%; gap: 10px; }
+    .stat-box { flex: 1; min-width: 0; padding: 12px 8px; }
+    .divider { margin: 0 24px; }
+    .skills-section, .certs-section, .brings-section { padding-left: 24px; padding-right: 24px; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .brings-grid { grid-template-columns: 1fr; }
+    .footer { padding: 20px 24px; }
+    .name { font-size: 34px; }
+  }
+
+  @media (max-width: 460px) {
+    .skills-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
