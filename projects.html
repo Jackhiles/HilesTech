@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Projects · Jack Hiles | HilesTech</title>
+  <meta name="description" content="GitHub projects by Jack Hiles: automation scripts, web projects, and game development with GameMaker.">
+  <meta property="og:title" content="Projects · Jack Hiles | HilesTech">
+  <meta property="og:description" content="Open-source projects on GitHub, from automation scripts and web tools to GameMaker games.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.1">
+  <style>
+    .projects-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 2.25rem;
+    }
+    .projects-hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .projects-hero-stats div { text-align: center; }
+    .projects-hero-stats strong {
+      display: block;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .projects-hero-stats span { font-size: 0.85rem; color: var(--text-faint); }
+
+    .loading-note {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--text-faint);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--border-hi);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .repo-error-card {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .repo-error-card h3 { margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">Hiles<span>Tech</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#education">Education</a></li>
+        <li><a href="index.html#homelab">Homelab</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><a href="index.html#printing">3D Printing</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="hire.html" class="nav-cta">Hire Me</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <div class="hero-eyebrow"><span class="status-dot"></span><a href="https://github.com/Jackhiles" target="_blank" rel="noopener" style="color:inherit;">@Jackhiles on GitHub</a></div>
+      <h1>GitHub <span>Projects</span></h1>
+      <p class="hero-sub">Open-source projects and experiments, from automation scripts and web tools to GameMaker games — with live data straight from GitHub.</p>
+      <div class="projects-hero-actions">
+        <a href="https://github.com/Jackhiles" class="btn" target="_blank" rel="noopener">View GitHub profile</a>
+        <a href="index.html" class="btn btn-outline">&larr; Back to home</a>
+      </div>
+      <div class="projects-hero-stats">
+        <div><strong id="hero-repos">—</strong><span>Public repositories</span></div>
+        <div><strong id="hero-stars">—</strong><span>GitHub stars</span></div>
+        <div><strong id="hero-lang">—</strong><span>Primary languages</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="loading-note" id="loadingNote">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="loadingText">Fetching latest repos from GitHub…</span>
+        </div>
+        <div class="project-grid" id="projectGrid" aria-live="polite"></div>
+        <div class="btn-row">
+          <a href="https://github.com/Jackhiles?tab=repositories" class="btn btn-outline" target="_blank" rel="noopener">See all repositories on GitHub &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="year">2026</span> HilesTech · Jack Hiles</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html#about">About</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#homelab">Homelab</a>
+        <a href="projects.html">Projects</a>
+        <a href="hire.html">Hire Me</a>
+        <a href="https://hilestech.etsy.com" target="_blank" rel="noopener">Etsy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=3.1"></script>
+  <script>
+    /* Project cards — live data from the GitHub API.
+       CURATED list: edit this to control which repos appear and in what order.
+       Remove a name to hide it, or add any public repo owned by @Jackhiles. */
+    const CURATED = ['Takobyte', 'HilesTech', 'StickyShipsAlpha', 'StickyCars'];
+    const GH_USER = 'Jackhiles';
+
+    const LANG_COLORS = {
+      'HTML': '#e34c26', 'CSS': '#563d7c', 'JavaScript': '#f1e05a',
+      'TypeScript': '#3178c6', 'Python': '#3572A5', 'PowerShell': '#012456',
+      'Shell': '#89e051', 'Game Maker Language': '#8a2be2', 'Batchfile': '#C1f32e'
+    };
+
+    const grid = document.getElementById('projectGrid');
+    const loadingText = document.getElementById('loadingText');
+    const loadingNote = document.getElementById('loadingNote');
+    const heroRepos = document.getElementById('hero-repos');
+    const heroStars = document.getElementById('hero-stars');
+    const heroLang = document.getElementById('hero-lang');
+
+    function card(repo, desc) {
+      const lang = repo.language || '—';
+      const langColor = LANG_COLORS[lang] || '#8b949e';
+      const topics = Array.isArray(repo.topics) && repo.topics.length
+        ? `<div class="project-topics" aria-label="Topics">${repo.topics.slice(0, 4).map(t => `<span>${escapeHtml(t)}</span>`).join('')}</div>`
+        : '';
+      const date = repo.pushed_at
+        ? new Date(repo.pushed_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short' })
+        : '—';
+      const starIcon = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+      const forkIcon = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>`;
+      const clockIcon = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
+
+      return `
+        <article class="card project-card">
+          <div class="project-head">
+            <a class="project-name" href="${repo.html_url}" target="_blank" rel="noopener noreferrer">${escapeHtml(repo.name)}</a>
+            <span class="project-visibility">${repo.private ? 'Private' : 'Public'}</span>
+          </div>
+          <p class="project-desc">${desc}</p>
+          ${topics}
+          <div class="project-meta">
+            <span class="repo-meta-item"><span class="lang-dot" style="background:${langColor}" aria-hidden="true"></span>${escapeHtml(lang)}</span>
+            <span class="repo-meta-item">${starIcon}${repo.stargazers_count ?? 0}</span>
+            <span class="repo-meta-item">${forkIcon}${repo.forks_count ?? 0}</span>
+            <span class="repo-meta-item">${clockIcon}${date}</span>
+            <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" style="margin-left:auto;font-weight:600;">View repo &rarr;</a>
+          </div>
+        </article>`;
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function renderError() {
+      loadingNote.style.display = 'none';
+      grid.innerHTML = `
+        <div class="card repo-error-card">
+          <h3>Couldn't reach GitHub just now</h3>
+          <p style="color:var(--text-muted);">Visit the full profile for the complete list of repositories.</p>
+        </div>`;
+      heroRepos.textContent = heroStars.textContent = heroLang.textContent = '—';
+    }
+
+    async function loadProjects() {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
+
+      try {
+        const fetched = await Promise.all(
+          CURATED.map(async name => {
+            const res = await fetch(`https://api.github.com/repos/${GH_USER}/${encodeURIComponent(name)}`, {
+              accept: 'application/vnd.github+json',
+              signal: controller.signal
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.json();
+          })
+        );
+
+        const totalStars = fetched.reduce((s, r) => s + (r.stargazers_count ?? 0), 0);
+        const langs = new Set(fetched.map(r => r.language).filter(Boolean));
+
+        heroRepos.textContent = fetched.length;
+        heroStars.textContent = totalStars;
+        heroLang.textContent = langs.size;
+
+        grid.innerHTML = fetched.map((repo, i) => {
+          const desc = (repo.description && repo.description.trim())
+            || 'No description provided on GitHub yet — check the repo for more details.';
+          return card(repo, escapeHtml(desc));
+        }).join('');
+      } catch {
+        renderError();
+        return;
+      } finally {
+        clearTimeout(timeout);
+        loadingNote.style.display = 'none';
+      }
+    }
+
+    loadProjects();
+  </script>
+</body>
+</html>
