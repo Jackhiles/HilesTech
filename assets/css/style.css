@@ -862,6 +862,39 @@ html:has(body.ns) { scroll-padding-top: 1.5rem; }
   margin: 2rem 0 0.5rem;
 }
 
+.ns-work {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.ns-work > li {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.1rem;
+}
+.ns-work h4 { font-family: var(--display); font-size: 1.02rem; color: var(--text-hi); margin-bottom: 0.35rem; }
+.ns-work p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.7rem; }
+.ns-work .ns-proj-tags { margin-bottom: 0; }
+
+.ns-skills {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 0;
+  font-size: 0.92rem;
+}
+.ns-skills dt, .ns-skills dd { padding: 0.55rem 0; border-bottom: 1px solid var(--border); }
+.ns-skills dt { font-family: var(--mono); font-size: 0.82rem; color: var(--accent); }
+.ns-skills dd { color: var(--text-muted); }
+
+.ns-text .ns-role-gap { margin-top: 2.5rem; }
+
+@media (max-width: 760px) {
+  .ns-skills { grid-template-columns: 1fr; }
+  .ns-skills dt { border-bottom: 0; padding-bottom: 0; }
+}
+
 .ns-certs { list-style: none; }
 .ns-certs li {
   display: flex;

@@ -21,7 +21,7 @@
   <div class="ns-shell">
     <aside class="ns-side" aria-label="Site name">
       <a href="#top" class="ns-side-name">jack@hilestech</a>
-      <p class="ns-side-tag">helpdesk · homelab · 3d printing</p>
+      <p class="ns-side-tag">network admin · homelab · 3d printing</p>
     </aside>
 
     <div class="ns-body" id="top">
@@ -59,11 +59,11 @@
           <section id="about">
             <h2>About</h2>
             <p>I'm based near Cresson, PA, and I'm now a Junior Network Administrator in a hybrid role. Before that I went from helpdesk intern to Lead Helpdesk Technician, supporting 100+ people across Windows, Active Directory and Microsoft 365.</p>
-            <p>I'm CompTIA A+ and Network+ certified. I write PowerShell and Python so the same ticket stops coming back, which cut our resolution time by about 30%. Lately I'm most interested in cloud infrastructure, virtualization and building systems that stay up.</p>
+            <p>I'm CompTIA A+ and Network+ certified. I write PowerShell and Python so the same ticket stops coming back, which cut our resolution time by about 30%. These days I spend most of my time on network and systems administration, Microsoft 365 and Intune, security monitoring and automation.</p>
             <ul class="tag-list">
-              <li>Windows &amp; Windows Server</li><li>Linux</li><li>Active Directory</li><li>Microsoft 365</li>
-              <li>Networking</li><li>PowerShell</li><li>Python</li><li>Proxmox</li><li>Docker</li>
-              <li>Splashtop</li><li>AnyDesk</li><li>HTML/CSS/JS</li><li>MySQL</li>
+              <li>Networking</li><li>Windows Server</li><li>Active Directory</li><li>Entra ID</li><li>Intune</li>
+              <li>Microsoft 365</li><li>Linux</li><li>Docker</li><li>NetBox</li><li>Wazuh</li><li>PRTG</li>
+              <li>PowerShell</li><li>Python</li><li>Proxmox</li>
             </ul>
           </section>
 
@@ -71,7 +71,53 @@
             <h2>Experience</h2>
             <h3 class="role-title">Junior Network Administrator</h3>
             <p class="role-meta">Current · Hybrid</p>
-            <h3 class="role-title">Lead Helpdesk Technician</h3>
+            <p>Enterprise networking, Microsoft 365 and Intune, Windows and Linux servers, infrastructure monitoring, security and automation.</p>
+
+            <h3 class="ns-sub">Work projects</h3>
+            <ul class="ns-work">
+              <li>
+                <h4>Enterprise network discovery</h4>
+                <p>Deployed NetBox with Docker, plus Diode and NetBox Discovery for scheduled, automated network discovery and a single source of truth for the network.</p>
+                <ul class="ns-proj-tags"><li>NetBox</li><li>Docker</li><li>Ubuntu</li></ul>
+              </li>
+              <li>
+                <h4>Security monitoring</h4>
+                <p>Installed and configured a Wazuh SIEM on Ubuntu Server for security event monitoring, syslog collection and alerting.</p>
+                <ul class="ns-proj-tags"><li>Wazuh</li><li>SIEM</li><li>Syslog</li></ul>
+              </li>
+              <li>
+                <h4>Automated syslog analysis</h4>
+                <p>Wrote PowerShell tools that process and analyze network logs and produce network activity reports.</p>
+                <ul class="ns-proj-tags"><li>PowerShell</li><li>Log analysis</li></ul>
+              </li>
+              <li>
+                <h4>Microsoft Intune deployment</h4>
+                <p>Configured device management and compliance policies, tested hybrid enrollment, and set up Intune policies for Windows Remote Desktop access.</p>
+                <ul class="ns-proj-tags"><li>Intune</li><li>Entra ID</li><li>Autopilot</li></ul>
+              </li>
+              <li>
+                <h4>DNS for Entra-joined devices</h4>
+                <p>Configured DHCP-based DNS registration so Entra-joined devices resolve correctly on the network.</p>
+                <ul class="ns-proj-tags"><li>DNS</li><li>DHCP</li><li>Hybrid identity</li></ul>
+              </li>
+              <li>
+                <h4>Email security &amp; network documentation</h4>
+                <p>Set up Exchange Online mail-flow restrictions and sender exceptions, and standardized network equipment naming and inventory.</p>
+                <ul class="ns-proj-tags"><li>Exchange Online</li><li>Defender</li><li>Documentation</li></ul>
+              </li>
+            </ul>
+
+            <h3 class="ns-sub">What I work with</h3>
+            <dl class="ns-skills">
+              <dt>Systems</dt><dd>Windows Server, Active Directory &amp; Group Policy, Entra ID, hybrid AD, Intune, Autopilot, DNS/DHCP, Ubuntu Server, Remote Desktop Services, VMs</dd>
+              <dt>Network</dt><dd>UniFi, VLANs &amp; segmentation, switches &amp; wireless APs, firewalls, PRTG monitoring, network discovery &amp; inventory</dd>
+              <dt>Microsoft 365</dt><dd>M365 admin, Exchange Online, mail-flow rules, Defender, users &amp; groups, compliance &amp; configuration policies</dd>
+              <dt>Security</dt><dd>Wazuh SIEM, syslog analysis, phishing investigation, identity &amp; access management, RBAC</dd>
+              <dt>Infra</dt><dd>Docker &amp; Compose, NetBox &amp; Diode, Linux networking, container troubleshooting</dd>
+              <dt>Automation</dt><dd>PowerShell, Python, log analysis, device provisioning, scheduled discovery, monitoring</dd>
+            </dl>
+
+            <h3 class="role-title ns-role-gap">Lead Helpdesk Technician</h3>
             <p class="role-meta">3 years · Tier 1 &amp; 2 support · 100+ users</p>
             <ul class="check-list">
               <li><strong>Promoted from intern to lead technician</strong> based on performance and initiative.</li>
