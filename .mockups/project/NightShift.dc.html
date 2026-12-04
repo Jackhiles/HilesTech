@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HilesTech · Night shift</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=JetBrains+Mono:wght@400;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#111614}
+a{color:#7EE08A;text-underline-offset:3px}a:hover{color:#FFB547}
+.win{background:#1A211E;border:1px solid #2C3631;border-radius:8px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.win img{display:block;width:100%;height:auto}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #111614; color: #DCE5DF; font-family: 'Inter', system-ui, sans-serif; font-size: 17px; line-height: 1.65">
+
+  <aside style="flex: 0 0 96px; border-right: 1px solid #2C3631; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 32px 0; box-sizing: border-box">
+    <div style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 34px; color: {{accent}}; line-height: 1">jack@hilestech</div>
+    <div style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA8A0">helpdesk · homelab · 3d printing</div>
+  </aside>
+
+  <div style="flex: 999 1 560px; min-width: 0">
+    <header style="position: relative; height: 520px; overflow: hidden; background: #0B0F0D">
+      <img src="/_blob/99e191ac1fc138e9443ecf888dd8261a" alt="Homelab dashboard" style="width: 100%; height: 100%; object-fit: cover; display: block; opacity: .55">
+      <div style="position: absolute; left: 40px; bottom: 96px; font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #9AA8A0">$ whoami</div>
+      <div style="position: absolute; left: 0; right: 0; bottom: 0">
+        <div style="display: inline-block; background: #111614; padding: 6px 40px 2px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 80px); line-height: 1.05; color: #F2F6F3">I keep the lights on<span style="color: {{accent}}">_</span></div>
+        <div style="height: 10px; background: {{accent}}"></div>
+        <div style="height: 10px; background: #FFB547"></div>
+      </div>
+    </header>
+
+    <main style="display: flex; flex-wrap: wrap; gap: 56px; max-width: 1240px; padding: 56px 48px 80px; box-sizing: border-box">
+      <div style="flex: 1 1 520px; min-width: 0; max-width: 640px">
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.1; color: #F2F6F3">Hey, I'm Jack.</h1>
+        <nav aria-label="Sections" style="display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 12px 0 36px; font-family: 'JetBrains Mono', monospace; font-size: 15px">
+          <a href="#about">./about</a><a href="#now">./now</a><a href="#lab">./homelab</a><a href="#tools">./tools</a><a href="#socials">./socials</a><a href="#">./projects</a><a href="#">./hire</a>
+        </nav>
+
+        <h2 id="about" style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 26px; color: #F2F6F3"><span style="color: {{accent}}; font-family: 'JetBrains Mono', monospace">#</span> About</h2>
+        <p style="margin: 0 0 14px">I'm based near Cresson, PA. I went from helpdesk intern to Lead Helpdesk Technician, supporting 100+ people across Windows, Active Directory and Microsoft 365.</p>
+        <p style="margin: 0 0 40px">CompTIA A+, Network+ and ITF+. I write PowerShell and Python so the same ticket stops coming back; it cut our resolution time by about 30%.</p>
+
+        <h2 id="now" style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 26px; color: #F2F6F3"><span style="color: {{accent}}; font-family: 'JetBrains Mono', monospace">#</span> Right now</h2>
+        <p style="margin: 0 0 40px">Looking for my next IT role, remote or around Pennsylvania, leaning toward cloud support and infrastructure. Nights and weekends: the homelab, and two Bambu printers feeding a small Etsy shop.</p>
+
+        <h2 id="lab" style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 26px; color: #F2F6F3"><span style="color: {{accent}}; font-family: 'JetBrains Mono', monospace">#</span> What's running</h2>
+        <div style="background: #0B0F0D; border: 1px solid #2C3631; border-radius: 8px; padding: 18px 20px; margin: 0 0 40px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.8; color: #B8C4BD; white-space: pre-line">$ docker ps --format '{{name}}'
+<span style="color: #7EE08A">proxmox  unraid  adguard-home  nginx-proxy-manager
+jellyfin  navidrome  immich  romm
+pterodactyl  minecraft  uptime-kuma  ntfy</span>
+$ uptime
+<span style="color: #FFB547">3 years in IT, 0 regrets</span></div>
+
+        <h2 id="tools" style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 26px; color: #F2F6F3"><span style="color: {{accent}}; font-family: 'JetBrains Mono', monospace">#</span> Free tools</h2>
+        <p style="margin: 0 0 40px"><a href="#">autounattend.xml</a>: a Windows install file that sets up Chocolatey and your apps during setup. Keep it on Ethernet while it runs.</p>
+
+        <h2 id="socials" style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 26px; color: #F2F6F3"><span style="color: {{accent}}; font-family: 'JetBrains Mono', monospace">#</span> Socials</h2>
+        <div style="display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 6px 24px; max-width: 480px; font-family: 'JetBrains Mono', monospace; font-size: 15px">
+          <a href="mailto:jackehiles@hilestech.com">jackehiles@hilestech.com</a><span style="color: #9AA8A0">email</span>
+          <a href="https://www.linkedin.com/in/jack-hiles-4281aa358">in/jack-hiles</a><span style="color: #9AA8A0">linkedin</span>
+          <a href="https://github.com/Jackhiles">github.com/Jackhiles</a><span style="color: #9AA8A0">github</span>
+          <a href="https://hilestech.etsy.com">hilestech.etsy.com</a><span style="color: #9AA8A0">etsy</span>
+          <a href="#">resume.pdf</a><span style="color: #9AA8A0">resume</span>
+        </div>
+      </div>
+
+      <div style="flex: 1 1 320px; min-width: 0; max-width: 420px; display: flex; flex-direction: column; gap: 32px; padding-top: 8px">
+        <figure class="win" style="margin: 0"><div style="display: flex; gap: 6px; padding: 9px 12px; border-bottom: 1px solid #2C3631"><span style="width: 10px; height: 10px; border-radius: 50%; background: #FFB547"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #7EE08A"></span><span style="margin-left: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA8A0; line-height: 10px">a1-mini.png</span></div><img src="/_blob/7a95291945f5f468139d67289736ede2" alt="Bambu Lab A1 Mini printer"></figure>
+        <figure class="win" style="margin: 0 0 0 32px"><div style="display: flex; gap: 6px; padding: 9px 12px; border-bottom: 1px solid #2C3631"><span style="width: 10px; height: 10px; border-radius: 50%; background: #FFB547"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #7EE08A"></span><span style="margin-left: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA8A0; line-height: 10px">print-0412.jpg</span></div><img src="/_blob/ef792dc71881207810eddc9743276738" alt="A 3D printed project"></figure>
+        <figure class="win" style="margin: 0 32px 0 0"><div style="display: flex; gap: 6px; padding: 9px 12px; border-bottom: 1px solid #2C3631"><span style="width: 10px; height: 10px; border-radius: 50%; background: #FFB547"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #7EE08A"></span><span style="margin-left: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA8A0; line-height: 10px">print-0388.jpg</span></div><img src="/_blob/a94ea601d62c48097b47426e40242254" alt="A 3D printed project"></figure>
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #9AA8A0; text-align: center">// have you tried turning it off and on again?</p>
+      </div>
+    </main>
+
+    <div style="height: 10px; background: {{accent}}"></div>
+    <div style="height: 10px; background: #FFB547"></div>
+    <footer style="position: relative; height: 280px; overflow: hidden; background: #0B0F0D">
+      <img src="/_blob/b5bc2680527a4e36850baa20c690bf14" alt="More 3D printed projects" style="width: 100%; height: 100%; object-fit: cover; display: block; opacity: .6">
+      <div style="position: absolute; right: 32px; bottom: 28px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 28px; color: {{accent}}; background: #111614; padding: 8px 14px">~/hilestech $</div>
+    </footer>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7EE08A","options":["#7EE08A","#6EC8FF","#FF8FB1"]},"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#7EE08A', name: '{{.Names}}' };
+  }
+}
+</script>
+</body>
+</html>

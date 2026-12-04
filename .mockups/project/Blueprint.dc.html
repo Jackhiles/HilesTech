@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HilesTech · Blueprint</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=IBM+Plex+Sans:wght@400;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F6F1}
+a{color:#1F3A8A;text-underline-offset:3px}a:hover{color:#C2410C}
+.grid{background-color:#F7F6F1;background-image:linear-gradient(#E3E6EE 1px,transparent 1px),linear-gradient(90deg,#E3E6EE 1px,transparent 1px);background-size:24px 24px}
+.fig{background:#fff;border:1.5px solid #1F3A8A;padding:10px}
+.fig img{display:block;width:100%;height:auto}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; color: #16203A; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.65">
+
+  <aside style="flex: 0 0 100px; background: #1F3A8A; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 32px 0; box-sizing: border-box">
+    <div style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'Archivo Black', sans-serif; font-size: 46px; line-height: 1; letter-spacing: 1px">HILES TECH</div>
+    <div style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 1px">JACK HILES · IT · HOMELAB · 3D PRINTS</div>
+  </aside>
+
+  <div class="grid" style="flex: 999 1 560px; min-width: 0">
+    <header style="position: relative; height: 520px; overflow: hidden; border-bottom: 2px solid #1F3A8A">
+      <img src="/_blob/b5bc2680527a4e36850baa20c690bf14" alt="A 3D printed project" style="width: 100%; height: 100%; object-fit: cover; display: block">
+      <div style="position: absolute; top: 24px; right: 24px; background: #fff; border: 1.5px solid #1F3A8A; font-family: 'IBM Plex Mono', monospace; font-size: 12px; padding: 6px 10px; color: #1F3A8A">DWG NO. HT-001 · REV 4 · SCALE 1:1</div>
+      <div style="position: absolute; left: 0; right: 0; bottom: 0">
+        <div style="background: #1F3A8A; padding: 10px 40px 4px; font-family: 'Archivo Black', sans-serif; font-size: clamp(38px, 5.6vw, 78px); line-height: 1.05; color: #fff">I fix it, script it,</div>
+        <div style="background: {{accent}}; padding: 2px 40px 8px; text-align: right; font-family: 'Archivo Black', sans-serif; font-size: clamp(32px, 4.4vw, 60px); line-height: 1.1; color: #16203A">&amp; print the bracket</div>
+      </div>
+    </header>
+
+    <main style="display: flex; flex-wrap: wrap; gap: 56px; max-width: 1240px; padding: 56px 48px 80px; box-sizing: border-box">
+      <div style="flex: 1 1 520px; min-width: 0; max-width: 640px">
+        <h1 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: 40px; line-height: 1.1; color: #1F3A8A">Hey, I'm Jack.</h1>
+        <nav aria-label="Sections" style="display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 12px 0 36px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; text-transform: uppercase">
+          <a href="#about">About</a><a href="#now">Right now</a><a href="#bom">Parts list</a><a href="#tools">Tools</a><a href="#socials">Socials</a><a href="#">Projects</a><a href="#">Hire me</a>
+        </nav>
+
+        <p style="margin: 0 0 2px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #C2410C">01</p>
+        <h2 id="about" style="margin: 0 0 8px; font-family: 'Archivo Black', sans-serif; font-size: 26px; color: #1F3A8A">About</h2>
+        <p style="margin: 0 0 14px">I'm based near Cresson, PA. I went from helpdesk intern to Lead Helpdesk Technician, looking after 100+ people's Windows machines, accounts and Microsoft 365.</p>
+        <p style="margin: 0 0 40px">My PowerShell and Python scripts cut our ticket resolution time by about 30%. I like problems that end in a fix that stays fixed.</p>
+
+        <p style="margin: 0 0 2px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #C2410C">02</p>
+        <h2 id="now" style="margin: 0 0 8px; font-family: 'Archivo Black', sans-serif; font-size: 26px; color: #1F3A8A">Right now</h2>
+        <p style="margin: 0 0 40px">Looking for my next IT role, remote or around Pennsylvania, with an eye on cloud support and infrastructure. Meanwhile: tuning the homelab and running a small Etsy shop from two Bambu printers.</p>
+
+        <p style="margin: 0 0 2px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #C2410C">03</p>
+        <h2 id="bom" style="margin: 0 0 12px; font-family: 'Archivo Black', sans-serif; font-size: 26px; color: #1F3A8A">Parts list</h2>
+        <div style="background: #fff; border: 1.5px solid #1F3A8A; margin: 0 0 40px; font-size: 15px">
+          <div style="display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.4fr); padding: 8px 14px; border-bottom: 1.5px solid #1F3A8A; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #1F3A8A"><span>QTY</span><span>PART</span><span>NOTES</span></div>
+          <div style="display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.4fr); padding: 8px 14px; border-bottom: 1px solid #D5DAE6"><span>3</span><span style="font-weight: 600">CompTIA certs</span><span>A+, Network+, ITF+</span></div>
+          <div style="display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.4fr); padding: 8px 14px; border-bottom: 1px solid #D5DAE6"><span>3 yr</span><span style="font-weight: 600">Helpdesk</span><span>Tier 1 and 2, AD, M365</span></div>
+          <div style="display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.4fr); padding: 8px 14px; border-bottom: 1px solid #D5DAE6"><span>15+</span><span style="font-weight: 600">Homelab services</span><span>Proxmox, Unraid, AdGuard, Immich, Jellyfin…</span></div>
+          <div style="display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.4fr); padding: 8px 14px; border-bottom: 1px solid #D5DAE6"><span>9</span><span style="font-weight: 600">CIST courses</span><span>OS, SQL, web, mobile, PM</span></div>
+          <div style="display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.4fr); padding: 8px 14px"><span>2</span><span style="font-weight: 600">Bambu printers</span><span>A1 Mini, P1S</span></div>
+        </div>
+
+        <p style="margin: 0 0 2px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #C2410C">04</p>
+        <h2 id="tools" style="margin: 0 0 8px; font-family: 'Archivo Black', sans-serif; font-size: 26px; color: #1F3A8A">Free tools</h2>
+        <p style="margin: 0 0 40px"><a href="#">autounattend.xml</a>: a Windows install file that sets up Chocolatey and your apps during setup. Keep it on Ethernet while it runs.</p>
+
+        <p style="margin: 0 0 2px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #C2410C">05</p>
+        <h2 id="socials" style="margin: 0 0 12px; font-family: 'Archivo Black', sans-serif; font-size: 26px; color: #1F3A8A">Socials</h2>
+        <div style="display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 6px 24px; max-width: 480px">
+          <a href="mailto:jackehiles@hilestech.com">jackehiles@hilestech.com</a><span>Email</span>
+          <a href="https://www.linkedin.com/in/jack-hiles-4281aa358">linkedin.com/in/jack-hiles</a><span>LinkedIn</span>
+          <a href="https://github.com/Jackhiles">github.com/Jackhiles</a><span>GitHub</span>
+          <a href="https://hilestech.etsy.com">hilestech.etsy.com</a><span>Etsy</span>
+          <a href="#">Jack_Hiles_Resume.pdf</a><span>Resume</span>
+        </div>
+      </div>
+
+      <div style="flex: 1 1 320px; min-width: 0; max-width: 420px; display: flex; flex-direction: column; gap: 36px; padding-top: 8px">
+        <figure class="fig" style="margin: 0"><img src="/_blob/99e191ac1fc138e9443ecf888dd8261a" alt="Homelab dashboard"><figcaption style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #1F3A8A; padding-top: 8px">FIG. 1 · HOMELAB DASHBOARD</figcaption></figure>
+        <figure class="fig" style="margin: 0 0 0 36px"><img src="/_blob/7a95291945f5f468139d67289736ede2" alt="Bambu Lab A1 Mini printer"><figcaption style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #1F3A8A; padding-top: 8px">FIG. 2 · BAMBU A1 MINI</figcaption></figure>
+        <figure class="fig" style="margin: 0 36px 0 0"><img src="/_blob/819e3a704d7189cf1d6379f6a00c0fd1" alt="A 3D printed project"><figcaption style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #1F3A8A; padding-top: 8px">FIG. 3 · RECENT PRINT</figcaption></figure>
+        <figure class="fig" style="margin: 0 0 0 18px"><img src="/_blob/ef792dc71881207810eddc9743276738" alt="A 3D printed project"><figcaption style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #1F3A8A; padding-top: 8px">FIG. 4 · FROM THE ETSY SHOP</figcaption></figure>
+      </div>
+    </main>
+
+    <div style="height: 22px; background: {{accent}}; border-top: 2px solid #1F3A8A"></div>
+    <footer style="position: relative; height: 280px; overflow: hidden">
+      <img src="/_blob/a94ea601d62c48097b47426e40242254" alt="More 3D printed projects" style="width: 100%; height: 100%; object-fit: cover; display: block">
+      <div style="position: absolute; right: 32px; bottom: 28px; background: #fff; border: 2px solid #1F3A8A; display: grid; grid-template-columns: auto auto; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #1F3A8A">
+        <span style="padding: 6px 12px; border-right: 1.5px solid #1F3A8A; border-bottom: 1.5px solid #1F3A8A">DRAWN BY</span><span style="padding: 6px 12px; border-bottom: 1.5px solid #1F3A8A; font-family: 'Archivo Black', sans-serif; font-size: 14px">JACK HILES</span>
+        <span style="padding: 6px 12px; border-right: 1.5px solid #1F3A8A">PROJECT</span><span style="padding: 6px 12px; font-family: 'Archivo Black', sans-serif; font-size: 14px">HILESTECH</span>
+      </div>
+    </footer>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F28C4B","options":["#F28C4B","#F5C542","#8FD3C1"]},"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#F28C4B' };
+  }
+}
+</script>
+</body>
+</html>

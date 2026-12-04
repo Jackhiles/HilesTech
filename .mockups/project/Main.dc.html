@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HilesTech · Workbench</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4EFE4}
+a{color:#1C1B19;text-underline-offset:3px}a:hover{color:#3F7D52}
+.snap{position:relative;background:#fff;padding:10px 10px 16px;box-shadow:0 6px 18px rgba(40,30,10,.18)}
+.snap::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:26px;margin-left:-48px;background:rgba(240,184,74,.55);transform:rotate(-3deg)}
+.snap img{display:block;width:100%;height:auto}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #F4EFE4; color: #1C1B19; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+
+  <aside style="flex: 0 0 104px; background: #2D5A47; color: #F4EFE4; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 32px 0; box-sizing: border-box">
+    <div style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: 1px; line-height: 1">Jack Hiles</div>
+    <div style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 13px; font-weight: 700; letter-spacing: .5px">I fix computers, run a homelab, and 3D print things.</div>
+  </aside>
+
+  <div style="flex: 999 1 560px; min-width: 0">
+    <header style="position: relative; height: 520px; overflow: hidden">
+      <img src="/_blob/819e3a704d7189cf1d6379f6a00c0fd1" alt="A recent 3D print on the bench" style="width: 100%; height: 100%; object-fit: cover; display: block">
+      <div style="position: absolute; left: 0; right: 0; bottom: 0">
+        <div style="background: #3F7D52; padding: 8px 40px 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(40px, 6vw, 84px); line-height: 1.05; color: #F4EFE4">I keep systems running</div>
+        <div style="background: {{accent}}; padding: 0 40px 6px; text-align: right; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(32px, 4.5vw, 60px); line-height: 1.15; color: #1C1B19">&amp; print the parts</div>
+      </div>
+    </header>
+
+    <main style="display: flex; flex-wrap: wrap; gap: 56px; max-width: 1240px; padding: 56px 48px 80px; box-sizing: border-box">
+      <div style="flex: 1 1 520px; min-width: 0; max-width: 640px">
+        <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.1">Hey, I'm Jack.</h1>
+        <nav aria-label="Sections" style="display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 12px 0 36px; font-weight: 700">
+          <a href="#about">About</a><a href="#now">Right now</a><a href="#lab">Homelab</a><a href="#print">Printing</a><a href="#tools">Tools</a><a href="#socials">Socials</a><a href="#">Projects</a><a href="#">Hire me</a>
+        </nav>
+
+        <h2 id="about" style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px">About</h2>
+        <p style="margin: 0 0 14px">I'm based near Cresson, PA. I started as a helpdesk intern and worked my way up to Lead Helpdesk Technician, supporting 100+ people across Windows, Active Directory, Microsoft 365 and whatever else breaks on a Tuesday.</p>
+        <p style="margin: 0 0 40px">I hold CompTIA A+, Network+ and ITF+. I like writing the PowerShell that makes the same ticket stop coming back. My scripts cut our resolution time by about 30%.</p>
+
+        <h2 id="now" style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px">Right now</h2>
+        <p style="margin: 0 0 14px">Looking for my next IT role, remote or around Pennsylvania. Leaning toward cloud support and infrastructure.</p>
+        <p style="margin: 0 0 40px">Off the clock I'm tuning the homelab and running a small Etsy shop out of two Bambu printers.</p>
+
+        <h2 id="lab" style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px">The homelab</h2>
+        <p style="margin: 0 0 40px">Proxmox and Unraid underneath, a UniFi Express, AdGuard Home and Nginx Proxy Manager in front, and on top Jellyfin, Navidrome, Immich, RomM and a Paper Minecraft server on Pterodactyl. Uptime Kuma and ntfy tell me when something falls over. It's where I learn VLANs, DNS, backups and how not to take everything down at once.</p>
+
+        <h2 id="tools" style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px">Free tools</h2>
+        <p style="margin: 0 0 40px"><a href="#">autounattend.xml</a>: a Windows install file that sets up Chocolatey and your apps during setup. Keep the machine on Ethernet while it runs.</p>
+
+        <h2 id="socials" style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px">Socials</h2>
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 24px; max-width: 460px">
+          <a href="mailto:jackehiles@hilestech.com">jackehiles@hilestech.com</a><span>Email</span>
+          <a href="https://www.linkedin.com/in/jack-hiles-4281aa358">linkedin.com/in/jack-hiles</a><span>LinkedIn</span>
+          <a href="https://github.com/Jackhiles">github.com/Jackhiles</a><span>GitHub</span>
+          <a href="https://hilestech.etsy.com">hilestech.etsy.com</a><span>Etsy</span>
+          <a href="#">Jack_Hiles_Resume.pdf</a><span>Resume</span>
+        </div>
+      </div>
+
+      <div style="flex: 1 1 320px; min-width: 0; max-width: 420px; display: flex; flex-direction: column; gap: 40px; padding-top: 8px">
+        <figure class="snap" style="margin: 0; transform: rotate(-2deg)"><img src="/_blob/99e191ac1fc138e9443ecf888dd8261a" alt="Homelab dashboard"><figcaption style="font-size: 14px; padding-top: 8px">The homelab dashboard</figcaption></figure>
+        <figure class="snap" style="margin: 0 0 0 40px; transform: rotate(2.5deg)"><img src="/_blob/7a95291945f5f468139d67289736ede2" alt="Bambu Lab A1 Mini printer"><figcaption style="font-size: 14px; padding-top: 8px">A1 Mini: small, detailed parts</figcaption></figure>
+        <figure class="snap" style="margin: 0 30px 0 0; transform: rotate(-1.5deg)"><img src="/_blob/a94ea601d62c48097b47426e40242254" alt="A 3D printed project"><figcaption style="font-size: 14px; padding-top: 8px">Off the P1S this week</figcaption></figure>
+        <figure class="snap" style="margin: 0 0 0 24px; transform: rotate(2deg)"><img src="/_blob/b5bc2680527a4e36850baa20c690bf14" alt="A 3D printed project"><figcaption style="font-size: 14px; padding-top: 8px">From the Etsy shop</figcaption></figure>
+        <p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; text-align: center; transform: rotate(-2deg)">if it has a power button,<br>I've probably reset it</p>
+      </div>
+    </main>
+
+    <div style="height: 22px; background: {{accent}}"></div>
+    <footer style="position: relative; height: 300px; overflow: hidden">
+      <img src="/_blob/b232a93cd443ba61be3ec9c1d858f4c3" alt="More 3D printed projects" style="width: 100%; height: 100%; object-fit: cover; display: block">
+      <div style="position: absolute; right: 32px; top: 50%; transform: translateY(-50%); background: #2D5A47; color: #F4EFE4; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; padding: 18px 20px; text-align: center">HI<br>LES<br>TECH</div>
+    </footer>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F0B84A","options":["#F0B84A","#E98A5B","#9CCFE0"]},"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#F0B84A' };
+  }
+}
+</script>
+</body>
+</html>
